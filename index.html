@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Restart Donna</title>
-<meta name="claude:search" content="Web app per il telefono in cui una donna segna ogni giorno cinque voti da 1 a 10 su energia, sonno, umore, autostima e come sta nel suo corpo, e ogni settimana i numeri dei suoi tre obiettivi. Mostra i progressi con barre prima e dopo e un grafico della tendenza. Toni caldi bone, cocoa ed eucalipto; simile a un diario di benessere o a un tracker di abitudini.">
+<meta name="claude:search" content="Web app per il telefono che guida una donna in menopausa nel percorso Restart: prima le fondamenta (strumenti, prima misura, call e visita, tre numeri con una data, il suo perché), poi 12 settimane di action plan il lunedì e debriefing la domenica. Mostra i progressi dei tre numeri e dei voti di inizio, metà e fine. Toni caldi bone, cocoa ed eucalipto; simile a un diario di benessere o a un tracker di abitudini.">
 <meta name="theme-color" content="#F2ECE3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Restart">
@@ -70,7 +70,7 @@ svg.trend{width:100%;height:150px;display:block}
 .sample{font-size:13px;color:var(--mot);margin:4px 0 0}
 details summary{cursor:pointer;color:var(--soft);font-size:15px;min-height:44px;display:flex;align-items:center}
 @media(prefers-reduced-motion:no-preference){.track i,.bar b{transition:width .4s}}
-nav button{font-size:15px;max-width:186px;padding:0 2px}
+nav button{font-size:13px;max-width:150px;padding:0 2px}
 .chip{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:22px;border:0;margin:4px 6px 4px 0;font:500 15px "DM Sans";cursor:pointer;text-align:left}
 .tag{display:inline-block;font:700 12px "DM Sans";padding:2px 9px;border-radius:10px;margin:2px 4px 2px 0}
 .phase{margin:14px 0 4px;font:700 16px Outfit;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
@@ -112,9 +112,42 @@ nav button{font-size:15px;max-width:186px;padding:0 2px}
 .band{display:flex;align-items:center;gap:12px}.band>div{flex:1}
 .pil h3{display:flex;align-items:center;gap:8px}
 .ringrow{display:flex;align-items:center;gap:14px}
+.foot{font-size:12px;color:var(--soft);text-align:center;margin:26px 0 8px}
+textarea{width:100%;min-height:84px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:10px 12px;font:16px/1.4 "DM Sans";resize:vertical}
+textarea:focus-visible{outline:3px solid var(--mo);outline-offset:2px}
+.step{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:8px 0;cursor:pointer;font:inherit}
+.step b{display:block;font:700 17px/1.2 Outfit}
+.step small{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.step .dot{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 16px Outfit;border:2px solid var(--line);color:var(--soft)}
+.step.ok .dot{background:var(--eu);border-color:var(--eu);color:#FBF8F3}
+.step.cur{border:2px solid var(--eu)}
+.step.cur .dot{border-color:var(--eu);color:var(--eut)}
+.step.lock{opacity:.55;cursor:default}
+.step i{font-style:normal;margin-left:auto;font-size:20px;color:var(--soft)}
+.rotta{background:#33251D;color:#F2ECE3;border-radius:18px;padding:18px;margin:12px 0}
+.rotta .lbl{font:700 12px "DM Sans";letter-spacing:.08em;text-transform:uppercase;color:#A5BFAD;margin:0 0 6px}
+.rotta ol{margin:0 0 4px;padding-left:20px}.rotta li{margin:4px 0;font-weight:500}
+.rotta .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.rotta .nums div{background:rgba(242,236,227,.08);border-radius:12px;padding:10px}
+.rotta .nums b{display:block;font:800 22px/1 Outfit}
+.rotta .nums span{display:block;font-size:12px;opacity:.8;margin-top:4px}
+.tool{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.tool:first-of-type{border-top:0}
+.tool p{margin:0;flex:1}.tool p small{display:block;color:var(--soft);font-size:14px}
+.tool a{color:var(--mot);font-weight:700;font-size:15px}
+.wa{background:#4E6357;color:#FBF8F3}
+.sentence{font:700 18px/1.3 Outfit;color:var(--eut);margin:10px 0 0}
+.checkrow{display:flex;align-items:center;gap:10px;margin:10px 0 0}
+.checkrow p{margin:0}
+svg.spark{width:100%;height:56px;display:block;margin-top:6px}
+.note{font-size:13px;color:var(--soft);font-style:italic}
+h3.sub{font:800 18px Outfit;margin:22px 0 2px}
+.intro{border-left:4px solid var(--eu);padding:2px 0 2px 14px;margin:6px 0 18px;font-size:18px;line-height:1.5}
+.intro p{margin:6px 0}
+.top{font:700 13px "DM Sans";color:var(--soft);margin:6px 0 0}
 [hidden]{display:none!important}
 .inst{border:2px solid var(--eu)}.inst ol{padding-left:22px;margin:8px 0}.inst li{margin:8px 0}.inst b{white-space:nowrap}
-.foot{font-size:12px;color:var(--soft);text-align:center;margin:26px 0 8px}
+nav button{font-size:15px;max-width:186px}
 </style>
 </head>
 <body>
@@ -124,27 +157,31 @@ nav button{font-size:15px;max-width:186px;padding:0 2px}
 </header>
 
 <main>
+<section id="percorso" class="on">
 <div class="card inst" id="inst" hidden>
 <p class="q">Mettila sul telefono come un'app<small>Una volta sola, 30 secondi. Poi la apri dall'icona Restart.</small></p>
 <ol id="instSteps"></ol>
 <button class="btn small" id="instBtn" hidden>Installa Restart</button>
 <button class="back" id="instNo">Non ora</button>
 </div>
-<section id="oggi" class="on">
-<h1 id="todayTitle">Come stai oggi?</h1>
-<p class="lead">Spunta le azioni fatte e dai i tuoi 5 voti. Meno di un minuto.</p>
-<div class="card now" id="nowCard"></div>
-<div class="card" id="todayActs"></div>
-<h2>I tuoi 5 voti</h2>
-<div id="voti"></div>
-<p class="done" id="saved">Fatto. Ci vediamo domani.</p>
+<div id="pHome">
+<h1 id="pTitle">Benvenuta in Restart</h1>
+<p class="lead" id="pLead"></p>
+<div id="rotta"></div>
+<div id="oggiBox"></div>
+<h2>Il tuo percorso</h2>
+<div id="steps"></div>
+</div>
+<div id="pView" class="reader" hidden></div>
 </section>
 
 <section id="settimana">
-<h1>La tua settimana</h1>
+<div id="wkClosed"></div>
+<div id="wkOpen">
+<h1 id="wkTitle">La tua settimana</h1>
 <div class="week"><button id="prevW" aria-label="Settimana prima">‹</button><b id="weekLbl"></b><button id="nextW" aria-label="Settimana dopo">›</button></div>
-<h2>Il mio action plan</h2>
-<p class="hint">Le azioni che fai da lunedì a sabato, nella fase della giornata in cui le fai. La domenica è giorno libero. Al massimo due abitudini nuove a settimana.</p>
+<h2>Lunedì · il tuo action plan</h2>
+<p class="hint">Scegli 3-5 azioni, ognuna al servizio di uno dei tuoi 3 numeri. Al massimo due abitudini nuove a settimana. La domenica è libera.</p>
 <div class="card" id="plan"></div>
 <button class="btn alt" id="openPick">+ Aggiungi un'azione</button>
 <div class="card picker" id="picker">
@@ -156,11 +193,15 @@ nav button{font-size:15px;max-width:186px;padding:0 2px}
 <div class="addrow"><input id="altro" placeholder="es. Pilates con un'amica"><button class="btn small" id="addAltro">Aggiungi</button></div>
 <button class="btn small alt" id="closePick">Fatto</button>
 </div>
-<h2>I miei numeri</h2>
+<h2>I tuoi numeri</h2>
+<p class="hint">Inizio settimana: lunedì mattina. Fine settimana: domenica mattina. Dopo la pipì e prima di bere.</p>
 <div id="goalsWeek"></div>
-<button class="btn" id="send">Manda la settimana su WhatsApp</button>
-<p class="hint">Si apre WhatsApp con il riepilogo già scritto: scegli tu a chi mandarlo (Dani, Valentina o il gruppo).</p>
-<details class="card"><summary>I miei 3 obiettivi</summary><div id="goalsEdit"></div><button class="btn small" id="saveGoals">Salva gli obiettivi</button></details>
+<div id="cpWeek"></div>
+<h2>Domenica · il debriefing</h2>
+<div class="card" id="deb"></div>
+<button class="btn wa" id="send">Manda la settimana al coach</button>
+<p class="hint">Si apre WhatsApp con il riepilogo già scritto, pronto per Dani.</p>
+</div>
 </section>
 
 <section id="progressi">
@@ -170,15 +211,11 @@ nav button{font-size:15px;max-width:186px;padding:0 2px}
 <h2>Le tue azioni</h2>
 <p class="hint">Azioni fatte su quelle in programma, settimana per settimana.</p>
 <div class="card" id="actProg"></div>
-<h2>Come ti senti: prima e ora</h2>
-<p class="hint">Media della prima settimana segnata e degli ultimi 7 giorni.</p>
+<h2>Come ti senti: inizio, metà, fine</h2>
+<p class="hint">I tuoi 5 voti all'inizio, alla settimana 6 e alla settimana 12.</p>
 <div class="card" id="prima"></div>
-<h2>La tua tendenza</h2>
-<p class="hint">Media dei 5 voti, giorno per giorno.</p>
-<div class="card"><svg class="trend" id="trend" role="img" aria-label="Andamento della media dei voti"></svg></div>
 <details class="card"><summary>Altro</summary>
 <p class="hint">I tuoi dati restano solo su questo telefono. Nessuno li vede, finché non sei tu a mandarli.</p>
-<p class="hint">Per averla sulla schermata del telefono: su iPhone tocca Condividi e poi "Aggiungi alla schermata Home"; su Android tocca i tre puntini e poi "Aggiungi a schermata Home".</p>
 <button class="btn small alt" id="demo">Guarda con dati di esempio</button>
 <button class="btn small alt" id="reset">Cancella tutti i miei dati</button>
 <p class="done" id="resetAsk">Tocca di nuovo per confermare: si cancella tutto.</p>
@@ -189,10 +226,11 @@ nav button{font-size:15px;max-width:186px;padding:0 2px}
 </main>
 
 <nav>
-<button data-s="oggi" class="on">Oggi</button>
+<button data-s="percorso" class="on">Percorso</button>
 <button data-s="settimana">Settimana</button>
 <button data-s="progressi">Progressi</button>
 </nav>
+
 <script>
 /* Contenuti Restart: legenda action plan, 6 schede dei pilastri, guida completa.
    Testi presi da "La giornata ideale Restart" (© Daniele Tarozzi). */
@@ -209,6 +247,7 @@ const COL={'Alimentazione':['#A47864','#FBF8F3'],'Idratazione':['#A5BFAD','#3325
 const FASI_SOLE=['Alba · Carica','Mattino · Accelera','Pomeriggio · Scala','Tramonto · Scarica','Sera · Prepara','Notte · Ripara'];
 
 const SCHEDE=[];
+
 /* --- Grafiche: icone dei pilastri, cerchio del sole, piatto Restart, anello --- */
 const ICONS={
  'Idratazione':'<path d="M24 6C24 6 11 21 11 30a13 13 0 0 0 26 0C37 21 24 6 24 6Z"/><path d="M18 31a6 6 0 0 0 6 6"/>',
@@ -277,36 +316,63 @@ function ring(p,size=64){const r=size/2-6,c=2*Math.PI*r;return `<svg width="${si
 const GUIDA=[];
 {
 const KEY='restart-app-v1';
+const TEL='393282146709';
 const VOTI=[
- ['Livello di energia','Quanta energia hai oggi?','spenta','piena'],
- ['Qualità del sonno','Come hai dormito stanotte?','male','benissimo'],
+ ['Livello di energia','Quanta energia hai in questi giorni?','spenta','piena'],
+ ['Qualità del sonno','Come dormi in questi giorni?','male','benissimo'],
  ['Positività dell\u2019umore','Com\u2019è il tuo umore?','giù','positivo'],
  ['Autostima','Quanto ti senti forte, padrona di te?','poco','tanto'],
  ['Come sto nel mio corpo','Come ti senti nel tuo corpo?','a disagio','bene']];
-const GOALS_DEF=[{n:'Girovita',u:'cm',da:'',a:''},{n:'Peso',u:'kg',da:'',a:''},{n:'Massa grassa',u:'%',da:'',a:''}];
+const CP={c0:'Inizio',c6:'Metà (settimana 6)',c12:'Fine (settimana 12)'};
+const TOOLS=[
+ ['Bilancia impedenziometrica','Ti dà peso, % di massa grassa e % di massa muscolare.','https://www.amazon.it/s?k=bilancia+impedenziometrica'],
+ ['Metro da sarta','Per il girovita, una volta a settimana.','https://www.amazon.it/s?k=metro+da+sarta'],
+ ['Cardiofrequenzimetro','Una fascia o un orologio: ti dice se cammini nella zona giusta.','https://www.amazon.it/s?k=cardiofrequenzimetro']];
+const WHY=['Cosa ti darà arrivare a questi numeri?','Il giorno che ci arrivi: come ti senti, cosa fai che oggi non fai?','Per chi altro lo fai, oltre che per te?','Perché adesso, e non tra un anno?','Cosa succede se lasci le cose come stanno?'];
+const DEB=[['ok','Cosa ha funzionato questa settimana?'],['cambio','Cosa cambio la prossima settimana?'],['vitt','La mia vittoria della settimana (anche piccola)']];
+const GOALS_DEF=[{n:'Girovita',u:'cm',da:'',a:'',dt:'',sig:''},{n:'Peso',u:'kg',da:'',a:'',dt:'',sig:''},{n:'Massa grassa',u:'%',da:'',a:'',dt:'',sig:''}];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
 const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parse=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 const monday=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+const addD=(k,n)=>{const d=parse(k);d.setDate(d.getDate()+n);return dkey(d)};
 const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n};
 const fmt=n=>n==null?'–':(Math.round(n*10)/10).toLocaleString('it-IT');
 const MESI=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
 const GIORNI=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
 const dlabel=d=>d.getDate()+' '+MESI[d.getMonth()];
+const klabel=k=>k?dlabel(parse(k)):'';
 const uid=()=>Math.random().toString(36).slice(2,9);
 const tag=p=>{const c=COL[p]||['#E6DBCD','#33251D'];return `<span class="tag" style="background:${c[0]};color:${c[1]}">${esc(p)}</span>`};
+const wa=(t,to=TEL)=>'https://wa.me/'+to+'?text='+encodeURIComponent(t);
 
-const fresh=()=>({goals:GOALS_DEF.map(g=>({...g})),weeks:{},days:{},plans:{},done:{},demo:false});
+const fresh=()=>({goals:GOALS_DEF.map(g=>({...g})),weeks:{},plans:{},done:{},demo:false,
+ p0:{t:[false,false,false],m:{peso:'',mg:'',giro:''},call:false,vd:'',visita:false},cp:{},why:{r:['','','','',''],top:['','','']},start:'',deb:{}});
 let S=fresh();
 let mem=true;
-try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){mem=false}
+try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S=Object.assign(fresh(),o);S.goals=S.goals.map((g,i)=>Object.assign({...GOALS_DEF[i]},g))}}catch(e){mem=false}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 const today=dkey(new Date());
 const thisWk=dkey(monday(new Date()));
+const nextMon=()=>{const m=monday(new Date());if(new Date().getDay()!==1)m.setDate(m.getDate()+7);return dkey(m)};
+const wn=k=>S.start?Math.floor((parse(k)-parse(S.start))/864e5/7+.01)+1:0;
+const curN=()=>wn(thisWk);
+const started=()=>S.start&&curN()>=1;
+const lastWk=()=>{if(!S.start)return thisWk;const end=addD(S.start,77);return thisWk<end?thisWk:end};
 let wk=thisWk;
+function clampWk(){if(!S.start)return;if(wk<S.start)wk=S.start;if(wk>lastWk())wk=lastWk()}
+
+/* --- stato dei passi --- */
+const done0=()=>S.p0.t.every(Boolean)&&num(S.p0.m.peso)!=null&&num(S.p0.m.giro)!=null&&(S.cp.c0||[]).filter(Boolean).length===5&&S.p0.visita;
+const done1=()=>S.goals.every(g=>g.n&&num(g.da)!=null&&num(g.a)!=null);
+const done2=()=>S.why.top.filter(x=>x.trim()).length===3&&!!S.start;
+function latestFor(i){
+ for(const k of Object.keys(S.weeks).sort().reverse()){const g=S.weeks[k].g[i];const v=num(g?.[1])??num(g?.[0]);if(v!=null)return v}
+ return num(S.goals[i].da);
+}
 
 /* --- action plan --- */
 function planFor(k){
@@ -316,47 +382,146 @@ function planFor(k){
 }
 function ensurePlan(k){if(!S.plans[k])S.plans[k]=planFor(k).map(a=>({...a}));return S.plans[k]}
 
-/* --- Oggi --- */
-function drawNow(){
- const{i,t}=phaseNow();
- $('nowCard').innerHTML=sunCircle(i,false)+`<div><p class="q">Ora sei in: ${FNOMI[i][0]} · ${FNOMI[i][1]}</p><p class="hint" style="margin:0">Alba ${hm(t.alba)} · tramonto ${hm(t.tramonto)}</p><p>${FASI_TIP[i]}</p></div>`;
+/* --- voti (solo inizio, settimana 6, settimana 12) --- */
+function votiHTML(key){
+ const v=S.cp[key]||[];
+ return VOTI.map((q,i)=>`<div class="card"><p class="q">${q[0]}<small>${q[1]}</small></p>
+ <div class="scale" role="group" aria-label="${q[0]}">${Array.from({length:10},(_,k)=>`<button data-cp="${key}" data-i="${i}" data-v="${k+1}" class="${v[i]===k+1?'on':''}" aria-pressed="${v[i]===k+1}">${k+1}</button>`).join('')}</div>
+ <div class="ends"><span>1 = ${q[2]}</span><span>10 = ${q[3]}</span></div></div>`).join('')+`<p class="done ${v.filter(Boolean).length===5?'show':''}" data-ok="${key}">Fatto, i tuoi 5 voti sono salvati.</p>`;
 }
-function drawToday(){
- drawNow();
- const t=new Date();
- $('todayTitle').textContent='Come stai oggi, '+GIORNI[t.getDay()]+' '+dlabel(t)+'?';
- const plan=planFor(thisWk),done=S.done[today]||[];
- if(t.getDay()===0){$('todayActs').innerHTML='<p class="q">Domenica è giorno libero.</p><p class="hint" style="margin:0">Oggi niente azioni da spuntare. Se vuoi, scrivi i numeri di fine settimana e mandali su WhatsApp.</p>';return}
- if(!plan.length){$('todayActs').innerHTML='<p class="q">Le tue azioni di oggi</p><p class="hint">Non hai ancora un action plan per questa settimana.</p><button class="btn small" id="goPlan">Scrivi il mio action plan</button>';$('goPlan').addEventListener('click',()=>show('settimana'));return}
- const n=plan.filter(a=>done.includes(a.id)).length;
- $('todayActs').innerHTML=`<div class="ringrow">${ring(n/plan.length)}<p class="q" style="margin:0">Le tue azioni di oggi<small>${n} fatte su ${plan.length}${n===plan.length?' · giornata piena!':''}</small></p></div>`+
- FASI_AP.map((f,fi)=>{const as=plan.filter(a=>a.f===fi);if(!as.length)return '';
-  return `<div class="phase">${f[0]}<span>${f[1]}</span></div>`+as.map(a=>{const on=done.includes(a.id);
-  return `<div class="act ${on?'ok':''}"><button class="tick ${on?'on':''}" data-id="${a.id}" aria-pressed="${on}" aria-label="Fatta: ${esc(a.t)}">${on?'✓':''}</button><p>${esc(a.t)}<br>${tag(a.p)}</p></div>`}).join('')}).join('');
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-cp]');if(!b)return;
+ const key=b.dataset.cp,i=+b.dataset.i,val=+b.dataset.v;
+ const v=(S.cp[key]||[null,null,null,null,null]).slice();v[i]=val;S.cp[key]=v;save();
+ b.parentNode.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
+ document.querySelectorAll(`[data-ok="${key}"]`).forEach(x=>x.classList.toggle('show',v.filter(Boolean).length===5));
+});
+
+/* --- Percorso: home --- */
+function drawRotta(){
+ const top=S.why.top.filter(x=>x.trim());
+ if(!top.length&&!done1()){$('rotta').innerHTML='';return}
+ $('rotta').innerHTML=`<div class="rotta">${top.length?`<p class="lbl">Il mio perché</p><ol>${top.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}
+ ${done1()?`<p class="lbl" style="margin-top:12px">I miei numeri</p><div class="nums">${S.goals.map((g,i)=>`<div><b>${fmt(latestFor(i))}</b><span>${esc(g.n)} (${esc(g.u)})<br>traguardo ${esc(g.a)}${g.dt?' entro il '+klabel(g.dt):''}</span></div>`).join('')}</div>`:''}</div>`;
 }
-$('todayActs').addEventListener('click',e=>{
+function drawOggi(){
+ const box=$('oggiBox'),t=new Date(),n=curN();
+ if(!started()||n>12){box.innerHTML='';return}
+ const{i,t:st}=phaseNow();
+ const sun=`<div class="now" style="margin-bottom:10px">${sunCircle(i,false)}<div><p class="q">Ora sei in: ${FNOMI[i][0]} · ${FNOMI[i][1]}</p><p class="hint" style="margin:0">Alba ${hm(st.alba)} · tramonto ${hm(st.tramonto)}</p></div></div>`;
+ const plan=planFor(thisWk),dn=S.done[today]||[];
+ let body;
+ if(t.getDay()===0)body='<p class="q">Oggi è domenica: giorno libero.</p><p class="hint">È il giorno del debriefing: misure di fine settimana e tre domande. Cinque minuti.</p><button class="btn small" data-goto="settimana">Fai il debriefing</button>';
+ else if(!plan.length)body='<p class="q">Non hai ancora il tuo action plan</p><p class="hint">Il lunedì scegli le azioni della settimana.</p><button class="btn small" data-goto="settimana">Scrivi il mio action plan</button>';
+ else{const c=plan.filter(a=>dn.includes(a.id)).length;
+  body=`<div class="ringrow">${ring(c/plan.length)}<p class="q" style="margin:0">Le tue azioni di oggi<small>${c} fatte su ${plan.length}${c===plan.length?' · giornata piena!':''} · le spunte sono facoltative</small></p></div>`+
+  FASI_AP.map((f,fi)=>{const as=plan.filter(a=>a.f===fi);if(!as.length)return '';
+  return `<div class="phase">${f[0]}<span>${f[1]}</span></div>`+as.map(a=>{const on=dn.includes(a.id);
+  return `<div class="act ${on?'ok':''}"><button class="tick ${on?'on':''}" data-id="${a.id}" aria-pressed="${on}" aria-label="Fatta: ${esc(a.t)}">${on?'✓':''}</button><p>${esc(a.t)}<br>${tag(a.p)}</p></div>`}).join('')}).join('')}
+ box.innerHTML=`<h2>Oggi, ${GIORNI[t.getDay()]} ${dlabel(t)}</h2><div class="card">${sun}${body}</div>`;
+}
+$('oggiBox').addEventListener('click',e=>{
+ const g=e.target.closest('[data-goto]');if(g){show(g.dataset.goto);return}
  const b=e.target.closest('.tick');if(!b)return;
  const d=(S.done[today]||[]).slice(),i=d.indexOf(b.dataset.id);
  if(i<0)d.push(b.dataset.id);else d.splice(i,1);
- S.done[today]=d;save();drawToday();
+ S.done[today]=d;save();drawOggi();
 });
-function drawVoti(){
- const v=S.days[today]||[];
- $('voti').innerHTML=VOTI.map((q,i)=>`<div class="card"><p class="q">${q[0]}<small>${q[1]}</small></p>
- <div class="scale" role="group" aria-label="${q[0]}">${Array.from({length:10},(_,k)=>`<button data-i="${i}" data-v="${k+1}" class="${v[i]===k+1?'on':''}" aria-pressed="${v[i]===k+1}">${k+1}</button>`).join('')}</div>
- <div class="ends"><span>1 = ${q[2]}</span><span>10 = ${q[3]}</span></div></div>`).join('');
- $('saved').classList.toggle('show',v.filter(Boolean).length===5);
+function drawSteps(){
+ const d=[done0(),done1(),done2()],first=d.indexOf(false);
+ const st=[['0','Prima di partire','Strumenti, prima misura, call gratuita e visita'],['1','Il cosa','I tuoi 3 numeri: da dove parti, dove arrivi'],['2','Il perché','Le tue ragioni: il carburante del percorso']];
+ let h='<h3 class="sub">Le fondamenta</h3><p class="hint" style="margin:2px 0 6px">La parte più importante. Più è chiaro cosa vuoi e perché lo vuoi, più è facile agire. Prenditi il tempo per farle bene.</p>'+st.map((s,i)=>`<button class="step ${d[i]?'ok':''} ${i===first?'cur':''}" data-step="${i}"><span class="dot">${d[i]?'✓':s[0]}</span><span><b>Passo ${s[0]} · ${s[1]}</b><small>${s[2]}</small></span><i>›</i></button>`).join('');
+ const n=curN();
+ h+='<h3 class="sub">Le 12 settimane · Programma, agisci, debriefing</h3><p class="hint" style="margin:2px 0 6px">Lunedì programmi, durante la settimana agisci, domenica fai il debriefing. Ogni settimana, sempre uguale: è il metodo che ti porta al risultato.</p>';
+ for(let w=1;w<=12;w++){
+  const k=S.start?addD(S.start,7*(w-1)):'',open=S.start&&k<=thisWk,isCur=open&&w===n,past=open&&w<n;
+  const extra=w===6?' · + i tuoi 5 voti di metà':w===12?' · + i tuoi 5 voti di fine':'';
+  const sub=!S.start?'Si apre dopo il passo 2':open?(isCur?'Questa settimana':'Dal '+klabel(k))+extra:'Si apre lunedì '+klabel(k)+extra;
+  h+=`<button class="step ${past?'ok':''} ${isCur?'cur':''} ${open?'':'lock'}" ${open?`data-wk="${k}"`:'disabled'}><span class="dot">${past?'✓':open?w:'🔒'}</span><span><b>Settimana ${w}</b><small>${sub}</small></span>${open?'<i>›</i>':''}</button>`;
+ }
+ $('steps').innerHTML=h;
 }
-$('voti').addEventListener('click',e=>{
+$('steps').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.dataset.step!=null)openStep(+b.dataset.step);
+ else if(b.dataset.wk){wk=b.dataset.wk;show('settimana')}
+});
+function drawHome(){
+ const n=curN();
+ if(started()&&n<=12){$('pTitle').textContent='Settimana '+n+' di 12';$('pLead').textContent='Rotta: i tuoi numeri e il tuo perché. Sotto, cosa fare oggi.'}
+ else if(started()){$('pTitle').textContent='Percorso completato';$('pLead').textContent='12 settimane. Guarda i tuoi progressi e parlane con il coach.'}
+ else if(S.start){$('pTitle').textContent='Si parte lunedì '+klabel(S.start);$('pLead').textContent='Intanto prepara la prima settimana: rileggi il tuo perché.'}
+ else{$('pTitle').textContent='Benvenuta in Restart';$('pLead').textContent='Tre passi per partire bene, poi 12 settimane, una alla volta.'}
+ drawRotta();drawOggi();drawSteps();
+}
+
+/* --- Percorso: i passi --- */
+function band(n,t,s,intro){return `<button class="back" data-pback>‹ Il percorso</button><div class="band" style="background:#33251D;color:#F2ECE3"><div><div style="font:500 13px 'DM Sans';opacity:.85">Le fondamenta · Passo ${n} di 3</div><h1>${t}</h1><p>${s}</p></div></div><div class="intro">${intro}</div>`}
+function openStep(i){
+ let h='';
+ if(i===0){
+  const p=S.p0;
+  h=band(0,'Prima di partire','Cinque cose, una volta sola.','<p>Chi costruisce una casa non parte dal tetto. Parte dalle fondamenta, ed è lì che decide quanto in alto potrà arrivare.</p><p>Gli strumenti ti danno numeri veri, non sensazioni. La call e la visita ti danno chiarezza su dove sei oggi. Senza questo, ogni sforzo è un tiro al buio. Con questo, ogni settimana diventa una prova di quello che sai fare.</p>')+
+  `<h2>1 · I tuoi 3 strumenti</h2><div class="card">${TOOLS.map((t,k)=>`<div class="tool"><button class="tick ${p.t[k]?'on':''}" data-tool="${k}" aria-pressed="${p.t[k]}" aria-label="Ce l'ho: ${t[0]}">${p.t[k]?'✓':''}</button><p><b>${t[0]}</b><small>${t[1]}</small><a href="${t[2]}" target="_blank" rel="noopener">Vedi un esempio su Amazon ›</a></p></div>`).join('')}
+  <p class="note" style="margin:10px 0 0">I link sono solo un'indicazione: noi non ci guadagniamo nulla. Va bene anche quello che hai già in casa. Spunta quando ce l'hai.</p></div>
+  <h2>2 · La tua prima misura</h2><p class="hint">Al mattino, dopo la pipì e prima di bere. Il girovita all'altezza dell'ombelico, a fine espirazione, metro dritto e non stretto.</p>
+  <div class="card"><div class="row2"><div><label for="m_peso">Peso (kg)</label><input id="m_peso" data-m="peso" inputmode="decimal" value="${esc(p.m.peso)}"></div><div><label for="m_giro">Girovita (cm)</label><input id="m_giro" data-m="giro" inputmode="decimal" value="${esc(p.m.giro)}"></div><div><label for="m_mg">Massa grassa (%)</label><input id="m_mg" data-m="mg" inputmode="decimal" value="${esc(p.m.mg)}"></div></div></div>
+  <h2>3 · Come stai oggi</h2><p class="hint">I tuoi 5 voti di partenza. Li ridai alla settimana 6 e alla 12: così vedi quanto sei cambiata.</p>${votiHTML('c0')}
+  <h2>4 · Una call gratuita con il coach</h2><div class="card"><p style="margin-top:0">15 minuti con Dani, senza impegno: capisci in cosa consiste la visita medica e se il percorso fa per te.</p>
+  <a class="btn wa" style="text-align:center;line-height:52px;text-decoration:none" href="${wa('Ciao Dani, vorrei una call di inquadramento per Restart Donna.')}" target="_blank" rel="noopener">Chiedi la call su WhatsApp</a>
+  <div class="checkrow"><button class="tick ${p.call?'on':''}" data-flag="call" aria-pressed="${p.call}" aria-label="Call fatta">${p.call?'✓':''}</button><p>Call fatta</p></div></div>
+  <h2>5 · La visita a quattro mani</h2><div class="card"><p style="margin-top:0">Il medico e il coach insieme: guardate i tuoi numeri e scegliete le 3 metriche su cui lavorerai.</p>
+  <a class="btn wa" style="text-align:center;line-height:52px;text-decoration:none" href="${wa('Ciao Dani, vorrei prenotare la visita a quattro mani di Restart Donna.')}" target="_blank" rel="noopener">Prenota la visita su WhatsApp</a>
+  <label for="vd">Data della visita</label><input id="vd" type="date" value="${esc(p.vd)}">
+  <div class="checkrow"><button class="tick ${p.visita?'on':''}" data-flag="visita" aria-pressed="${p.visita}" aria-label="Visita fatta">${p.visita?'✓':''}</button><p>Visita fatta</p></div></div>
+  <button class="btn" data-step="1">Passo 1: il cosa ›</button>`;
+ }else if(i===1){
+  S.goals.forEach(g=>{if(g.da==='')g.da={Girovita:S.p0.m.giro,Peso:S.p0.m.peso,'Massa grassa':S.p0.m.mg}[g.n]||''});save();
+  h=band(1,'Il cosa','I tuoi 3 numeri, chiari e con una data.','<p>«Voglio stare meglio» non ti porta da nessuna parte. «Il 15 marzo il mio girovita è 84 cm» sì: il cervello sa esattamente dove andare, e ogni settimana vede se ci si sta avvicinando.</p><p>Il cosa parla alla tua testa: un bersaglio preciso, misurabile, con una data. Più è chiaro, più è vicino.</p>')+
+  `<p class="hint">Le 3 metriche le scegli in visita con il medico e il coach. Scrivile qui: da dove parti, dove arrivi, entro quando. Poi cosa significa quel numero per te.</p>`+
+  S.goals.map((g,k)=>`<div class="card goal" data-g="${k}"><h3>Numero ${k+1}</h3>
+  <div class="row2"><div><label>Cosa misuro</label><input data-k="n" value="${esc(g.n)}" placeholder="es. Girovita"></div><div><label>Unità</label><input data-k="u" value="${esc(g.u)}" placeholder="cm, kg, %"></div>
+  <div><label>Oggi sono a</label><input data-k="da" inputmode="decimal" value="${esc(g.da)}"></div><div><label>Arrivo a</label><input data-k="a" inputmode="decimal" value="${esc(g.a)}"></div></div>
+  <label>Entro il</label><input data-k="dt" type="date" value="${esc(g.dt)}">
+  <label>Cosa significa per me questo numero</label><textarea data-k="sig" placeholder="es. rientro nei jeans di due anni fa e il cuore lavora meglio">${esc(g.sig)}</textarea>
+  <p class="sentence" data-sent="${k}"></p></div>`).join('')+
+  `<button class="btn" data-step="2">Passo 2: il perché ›</button>`;
+ }else{
+  h=band(2,'Il perché','Il carburante che ti tiene sulla rotta.','<p>Il numero ti dice dove andare. Il perché ti fa alzare dal divano quando piove, quando sei stanca, quando nessuno ti guarda.</p><p>Il perché parla alle tue emozioni, ed è l\u2019emozione che fa agire. Un perché forte rende facile anche il come. Non scrivere le ragioni giuste: scrivi le tue, quelle che ti fanno battere il cuore.</p>')+
+  `<p class="hint">Rispondi di getto, con parole semplici. Non c\u2019è una risposta sbagliata.</p>`+
+  WHY.map((q,k)=>`<div class="card"><p class="q">${k+1} · ${q}</p><textarea data-why="${k}">${esc(S.why.r[k])}</textarea></div>`).join('')+
+  `<h2>Le tue 3 ragioni più forti</h2><p class="hint">Rileggi le risposte e scrivi le 3 che ti toccano di più, in poche parole. Le trovi sempre in cima all'app.</p>
+  <div class="card">${[0,1,2].map(k=>`<label for="top${k}">Ragione ${k+1}</label><input id="top${k}" data-top="${k}" value="${esc(S.why.top[k])}">`).join('')}</div>
+  <h2>Quando parti?</h2><p class="hint">12 settimane. Ogni lunedì si apre la settimana nuova.</p>
+  <div class="card"><label for="startD">Il lunedì della settimana 1</label><input id="startD" type="date" value="${esc(S.start||nextMon())}"></div>
+  <button class="btn" id="go">Salva e parti</button>`;
+ }
+ $('pView').innerHTML=h;$('pHome').hidden=true;$('pView').hidden=false;scrollTo(0,0);
+ if(i===1)S.goals.forEach((_,k)=>sent(k));
+}
+function sent(k){const g=S.goals[k],el=document.querySelector(`[data-sent="${k}"]`);if(!el)return;
+ el.textContent=(g.n&&g.a)?((g.dt?'Il '+klabel(g.dt)+' ':'A fine percorso ')+'il mio '+g.n.toLowerCase()+' è '+g.a+' '+g.u+'.'):''}
+function closeStep(){$('pView').hidden=true;$('pHome').hidden=false;drawHome();scrollTo(0,0)}
+$('pView').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
- const i=+b.dataset.i,val=+b.dataset.v;
- const v=(S.days[today]||[null,null,null,null,null]).slice();v[i]=val;S.days[today]=v;save();
- b.parentNode.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
- const full=v.filter(Boolean).length===5;$('saved').classList.toggle('show',full);
- if(!full){const nx=$('voti').children[v.findIndex((x,j)=>j>i&&!x)];if(nx&&nx.getBoundingClientRect().top>innerHeight-180)nx.scrollIntoView({behavior:'smooth',block:'center'})}
+ if(b.hasAttribute('data-pback'))return closeStep();
+ if(b.dataset.step)return openStep(+b.dataset.step);
+ if(b.dataset.tool!=null){const k=+b.dataset.tool;S.p0.t[k]=!S.p0.t[k];save();b.classList.toggle('on',S.p0.t[k]);b.textContent=S.p0.t[k]?'✓':'';b.setAttribute('aria-pressed',S.p0.t[k]);return}
+ if(b.dataset.flag){const f=b.dataset.flag;S.p0[f]=!S.p0[f];save();b.classList.toggle('on',S.p0[f]);b.textContent=S.p0[f]?'✓':'';b.setAttribute('aria-pressed',S.p0[f]);return}
+ if(b.id==='go'){const v=$('startD').value;if(v)S.start=dkey(monday(parse(v)));save();wk=S.start<=thisWk?lastWk():S.start;closeStep()}
+});
+$('pView').addEventListener('input',e=>{
+ const t=e.target;
+ if(t.dataset.m){S.p0.m[t.dataset.m]=t.value.trim()}
+ else if(t.id==='vd'){S.p0.vd=t.value}
+ else if(t.dataset.k){const k=+t.closest('[data-g]').dataset.g;S.goals[k][t.dataset.k]=t.dataset.k==='sig'?t.value:t.value.trim();sent(k)}
+ else if(t.dataset.why!=null){S.why.r[+t.dataset.why]=t.value}
+ else if(t.dataset.top!=null){S.why.top[+t.dataset.top]=t.value}
+ else return;
+ save();
 });
 
-/* --- Settimana: action plan --- */
+/* --- Settimana --- */
 let fase=0;
 function drawPlan(){
  const plan=planFor(wk);
@@ -364,107 +529,96 @@ function drawPlan(){
   return `<div class="phase">${f[0]}<span>${f[1]}</span></div>`+(as.length?as.map(a=>`<div class="act"><p>${esc(a.t)}<br>${tag(a.p)}</p><button class="x" data-id="${a.id}" aria-label="Togli ${esc(a.t)}">×</button></div>`).join(''):'<p class="hint" style="margin:2px 0 6px">Nessuna azione</p>')}).join('')
   :'<p class="hint" style="margin:0">Nessuna azione per questa settimana. Aggiungi la prima: un\u2019abitudine piccola che sei sicura di fare.</p>';
 }
-$('plan').addEventListener('click',e=>{const b=e.target.closest('.x');if(!b)return;const p=ensurePlan(wk);p.splice(p.findIndex(a=>a.id===b.dataset.id),1);save();drawPlan();drawToday()});
+$('plan').addEventListener('click',e=>{const b=e.target.closest('.x');if(!b)return;const p=ensurePlan(wk);p.splice(p.findIndex(a=>a.id===b.dataset.id),1);save();drawPlan();drawOggi()});
 $('segFase').innerHTML=FASI_AP.map((f,i)=>`<button data-f="${i}" class="${i===0?'on':''}">${f[0]}</button>`).join('');
 $('segFase').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fase=+b.dataset.f;$('segFase').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
-$('legenda').innerHTML=LEGENDA.map(([p,as])=>{const c=COL[p];return `<div class="pil"><h3>${icon(p,24)}${p}</h3>${as.map(a=>`<button class="chip" data-p="${esc(p)}" data-t="${esc(a)}" style="background:${c[0]};color:${c[1]}">${esc(a)}</button>`).join('')}</div>`}).join('');
-function addAct(t,p){t=t.trim();if(!t)return;ensurePlan(wk).push({id:uid(),t,p,f:fase});save();drawPlan();drawToday()}
+const TOP={'Idratazione':["2 bicchieri d'acqua a digiuno al risveglio","Finire la mia bottiglia d'acqua da 1,5 lt"],'Alimentazione':['Prima Colazione da Regina','Merenda Stabilizzante'],'Movimento':['Sessione Crea Muscoli','Metabolic Boost del Mattino'],'Gestione dello stress':['5 minuti di respirazione lenta',"Tempo all'aria aperta"],'Sonno e luce':["Luce naturale entro un'ora dal risveglio",'Stessi orari di sonno e sveglia'],'Socialità e scopo':['Call e chat del gruppo Restart',"Un'ora solo per me"]};
+const chips=(p,as,c)=>as.map(a=>`<button class="chip" data-p="${esc(p)}" data-t="${esc(a)}" style="background:${c[0]};color:${c[1]}">${esc(a)}</button>`).join('');
+$('legenda').innerHTML='<p class="hint">Le prime due di ogni pilastro sono le più efficaci: parti da qui.</p>'+LEGENDA.map(([p,as])=>{const c=COL[p],top=(TOP[p]||[]).filter(a=>as.includes(a)),rest=as.filter(a=>!top.includes(a));return `<div class="pil"><h3>${icon(p,24)}${p}</h3>${top.length?'<p class="top">★ Parti da qui</p>'+chips(p,top,c)+(rest.length?'<p class="top">Altre azioni</p>':''):''}${chips(p,rest,c)}</div>`}).join('');
+function addAct(t,p){t=t.trim();if(!t)return;ensurePlan(wk).push({id:uid(),t,p,f:fase});save();drawPlan();drawOggi()}
 $('legenda').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;addAct(b.dataset.t,b.dataset.p);b.textContent='✓ '+b.dataset.t;setTimeout(()=>b.textContent=b.dataset.t,1200)});
 $('addAltro').addEventListener('click',()=>{addAct($('altro').value,'Altro');$('altro').value=''});
 $('openPick').addEventListener('click',()=>{$('picker').classList.add('show');$('openPick').hidden=true;$('picker').scrollIntoView({behavior:'smooth',block:'start'})});
 $('closePick').addEventListener('click',()=>{$('picker').classList.remove('show');$('openPick').hidden=false;$('plan').scrollIntoView({behavior:'smooth',block:'center'})});
 
-/* --- Settimana: numeri --- */
 function weekData(k){return S.weeks[k]||{g:[['',''],['',''],['','']]}}
 function drawWeek(){
- const m=parse(wk),e=new Date(m);e.setDate(e.getDate()+6);
+ if(!S.start||!started()){
+  $('wkOpen').hidden=true;
+  $('wkClosed').innerHTML=`<h1>La tua settimana</h1><div class="card"><p class="q">${S.start?'La settimana 1 si apre lunedì '+klabel(S.start):'Le settimane si aprono dopo i primi 3 passi'}</p><p class="hint">${S.start?'Quel giorno scrivi il tuo primo action plan.':'Prima di partire, il cosa e il perché: li trovi nel percorso.'}</p><button class="btn small" data-goto="percorso">Vai al percorso</button></div>`;
+  return}
+ $('wkClosed').innerHTML='';$('wkOpen').hidden=false;
+ clampWk();
+ const n=wn(wk),m=parse(wk),e=new Date(m);e.setDate(e.getDate()+6);
+ $('wkTitle').textContent='Settimana '+n+' di 12';
  $('weekLbl').textContent=(m.getMonth()===e.getMonth()?m.getDate():dlabel(m))+' – '+dlabel(e);
- $('nextW').disabled=wk>=thisWk;
+ $('prevW').disabled=wk<=S.start;$('nextW').disabled=wk>=lastWk();
  const w=weekData(wk);
- $('goalsWeek').innerHTML=S.goals.map((g,i)=>`<div class="card goal"><h3>${esc(g.n)||'Obiettivo '+(i+1)}<span>${g.da!==''?'da '+esc(g.da)+' a '+esc(g.a)+' '+esc(g.u):''}</span></h3>
+ $('goalsWeek').innerHTML=S.goals.map((g,i)=>`<div class="card goal"><h3>${esc(g.n)||'Numero '+(i+1)}<span>${g.a!==''?'traguardo '+esc(g.a)+' '+esc(g.u):''}</span></h3>
  <div class="row2"><div><label for="ini${i}">Inizio settimana (${esc(g.u)})</label><input id="ini${i}" inputmode="decimal" data-g="${i}" data-p="0" value="${esc(w.g[i]?.[0]??'')}"></div>
  <div><label for="fin${i}">Fine settimana (${esc(g.u)})</label><input id="fin${i}" inputmode="decimal" data-g="${i}" data-p="1" value="${esc(w.g[i]?.[1]??'')}"></div></div></div>`).join('');
+ const ck=n===6?'c6':n===12?'c12':'';
+ $('cpWeek').innerHTML=ck?`<h2>I tuoi 5 voti di ${n===6?'metà':'fine'} percorso</h2><p class="hint">Gli stessi dell'inizio: guarda quanto sei cambiata in Progressi.</p>${votiHTML(ck)}`:'';
+ const d=S.deb[wk]||{};
+ $('deb').innerHTML='<p class="hint" style="margin-top:0">Cinque minuti, la domenica. Prima le misure di fine settimana, poi tre domande.</p>'+DEB.map(([k,q])=>`<label for="deb_${k}">${q}</label><textarea id="deb_${k}" data-deb="${k}">${esc(d[k]||'')}</textarea>`).join('');
  drawPlan();
 }
+$('wkClosed').addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g)show(g.dataset.goto)});
 $('goalsWeek').addEventListener('input',e=>{
  const t=e.target;if(!t.dataset.g)return;
  const w=JSON.parse(JSON.stringify(weekData(wk)));w.g[+t.dataset.g][+t.dataset.p]=t.value.trim();S.weeks[wk]=w;save();
 });
-$('prevW').addEventListener('click',()=>{const m=parse(wk);m.setDate(m.getDate()-7);wk=dkey(m);drawWeek()});
-$('nextW').addEventListener('click',()=>{const m=parse(wk);m.setDate(m.getDate()+7);if(dkey(m)<=thisWk){wk=dkey(m);drawWeek()}});
+$('deb').addEventListener('input',e=>{const t=e.target;if(!t.dataset.deb)return;S.deb[wk]=Object.assign({},S.deb[wk],{[t.dataset.deb]:t.value});save()});
+$('prevW').addEventListener('click',()=>{wk=addD(wk,-7);drawWeek()});
+$('nextW').addEventListener('click',()=>{wk=addD(wk,7);drawWeek()});
 
-function drawGoalsEdit(){
- $('goalsEdit').innerHTML=S.goals.map((g,i)=>`<div style="margin-top:14px"><h3>Obiettivo ${i+1}</h3>
- <div class="row2"><div><label for="gn${i}">Cosa misuro</label><input id="gn${i}" data-k="n" data-i="${i}" value="${esc(g.n)}" placeholder="es. Girovita"></div>
- <div><label for="gu${i}">Unità</label><input id="gu${i}" data-k="u" data-i="${i}" value="${esc(g.u)}" placeholder="cm, kg, %"></div>
- <div><label for="gd${i}">Sono partita da</label><input id="gd${i}" data-k="da" data-i="${i}" inputmode="decimal" value="${esc(g.da)}"></div>
- <div><label for="ga${i}">Voglio arrivare a</label><input id="ga${i}" data-k="a" data-i="${i}" inputmode="decimal" value="${esc(g.a)}"></div></div></div>`).join('');
-}
-$('saveGoals').addEventListener('click',()=>{
- document.querySelectorAll('#goalsEdit input').forEach(x=>{S.goals[+x.dataset.i][x.dataset.k]=x.value.trim()});
- save();drawWeek();drawProg();$('saveGoals').textContent='Salvati ✓';setTimeout(()=>$('saveGoals').textContent='Salva gli obiettivi',1800);
-});
-
-const weekDays=k=>{const m=parse(k),out=[];for(let i=0;i<7;i++){const d=new Date(m);d.setDate(d.getDate()+i);out.push(dkey(d))}return out};
-function avgDays(keys){return VOTI.map((_,i)=>{const vs=keys.map(k=>S.days[k]?.[i]).filter(Boolean);return vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:null})}
-function last7(){const out=[];for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);out.push(dkey(d))}return out}
+const weekDays=k=>{const out=[];for(let i=0;i<7;i++)out.push(addD(k,i));return out};
 function actStats(k){const plan=planFor(k),ids=plan.map(a=>a.id);const ds=weekDays(k).slice(0,6).filter(d=>d<=today);
  const fatte=ds.reduce((s,d)=>s+(S.done[d]||[]).filter(x=>ids.includes(x)).length,0);return{fatte,prog:plan.length*ds.length,tot:plan.length*6}}
 
 $('send').addEventListener('click',()=>{
- const m=parse(wk),w=weekData(wk),st=actStats(wk);
- let t='RESTART - la mia settimana dal '+dlabel(m)+'\n\nI miei numeri:\n';
- S.goals.forEach((g,i)=>{const a=w.g[i]?.[0]||'–',b=w.g[i]?.[1]||'–';t+='• '+(g.n||'Obiettivo '+(i+1))+': inizio '+a+' → fine '+b+' '+g.u+(g.a!==''?' (traguardo '+g.a+' '+g.u+')':'')+'\n'});
- t+='\nAzioni fatte: '+st.fatte+' su '+st.tot+'\n';
- const av=avgDays(weekDays(wk));
- t+='\nCome sono stata (media 1-10):\n'+VOTI.map((q,i)=>'• '+q[0]+': '+fmt(av[i])).join('\n');
- location.href='https://wa.me/?text='+encodeURIComponent(t);
+ const w=weekData(wk),st=actStats(wk),d=S.deb[wk]||{},n=wn(wk);
+ let t='RESTART - settimana '+n+' di 12 (dal '+klabel(wk)+')\n\nI miei numeri:\n';
+ S.goals.forEach((g,i)=>{const a=w.g[i]?.[0]||'–',b=w.g[i]?.[1]||'–';t+='• '+(g.n||'Numero '+(i+1))+': inizio '+a+' → fine '+b+' '+g.u+(g.a!==''?' (traguardo '+g.a+' '+g.u+')':'')+'\n'});
+ if(st.tot)t+='\nAzioni fatte: '+st.fatte+' su '+st.tot+'\n';
+ DEB.forEach(([k,q])=>{if((d[k]||'').trim())t+='\n'+q+'\n'+d[k].trim()+'\n'});
+ const ck=n===6?'c6':n===12?'c12':'';
+ if(ck&&S.cp[ck])t+='\nI miei 5 voti:\n'+VOTI.map((q,i)=>'• '+q[0]+': '+(S.cp[ck][i]??'–')).join('\n');
+ location.href=wa(t);
 });
 
 /* --- Progressi --- */
-function latestFor(i){
- for(const k of Object.keys(S.weeks).sort().reverse()){const g=S.weeks[k].g[i];const v=num(g?.[1])??num(g?.[0]);if(v!=null)return v}
- return null;
+function spark(i){
+ const pts=[];const da=num(S.goals[i].da);if(da!=null&&S.start)pts.push([0,da]);
+ Object.keys(S.weeks).sort().forEach(k=>{const v=num(S.weeks[k].g[i]?.[1]);if(v!=null&&S.start)pts.push([wn(k),v])});
+ if(pts.length<2)return '';
+ const a=num(S.goals[i].a),vs=pts.map(p=>p[1]).concat(a!=null?[a]:[]),lo=Math.min(...vs),hi=Math.max(...vs),r=hi-lo||1;
+ const W=300,H=56,x=w=>6+w/12*(W-12),y=v=>6+(hi-v)/r*(H-12);
+ const path='M'+pts.map(p=>x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1)).join(' L');
+ const lp=pts[pts.length-1];
+ return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Andamento settimana per settimana">${a!=null?`<line x1="6" x2="${W-6}" y1="${y(a)}" y2="${y(a)}" stroke="var(--mo)" stroke-dasharray="4 4"/>`:''}<path d="${path}" fill="none" stroke="var(--eu)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="${x(lp[0])}" cy="${y(lp[1])}" r="4" fill="var(--eu)"/></svg>`;
 }
 function drawProg(){
- const dk=Object.keys(S.days).filter(k=>S.days[k].some(Boolean)).sort();
- $('progLead').textContent=dk.length?('Hai segnato '+dk.length+(dk.length===1?' giorno':' giorni')+(S.demo?' (dati di esempio).':'.')):'Segna i tuoi voti di oggi e i numeri della settimana: qui vedrai la tua strada.';
+ const n=curN();
+ $('progLead').textContent=!S.start?'Qui vedrai la tua strada, settimana dopo settimana.':started()?('Settimana '+Math.min(n,12)+' di 12'+(S.demo?' (dati di esempio).':'.')):'Si parte lunedì '+klabel(S.start)+'.';
  $('goalsProg').innerHTML=S.goals.map((g,i)=>{
   const da=num(g.da),a=num(g.a),now=latestFor(i);
-  if(da==null||a==null)return `<div class="card goal"><h3>${esc(g.n)||'Obiettivo '+(i+1)}</h3><p class="hint">Scrivi da dove parti e dove vuoi arrivare in Settimana → I miei 3 obiettivi.</p></div>`;
+  if(da==null||a==null)return `<div class="card goal"><h3>${esc(g.n)||'Numero '+(i+1)}</h3><p class="hint">Scrivi da dove parti e dove arrivi nel passo 1, il cosa.</p></div>`;
   const tot=a-da,fatto=now==null?0:(now-da),pct=tot?Math.max(0,Math.min(100,fatto/tot*100)):0;
-  return `<div class="card goal"><h3>${esc(g.n)}<span>${now==null?'':fmt(Math.abs(fatto))+' '+esc(g.u)+(Math.sign(fatto)===Math.sign(tot)&&fatto?' verso il traguardo':'')}</span></h3>
+  return `<div class="card goal"><h3>${esc(g.n)}<span>${fatto?fmt(Math.abs(fatto))+' '+esc(g.u)+(Math.sign(fatto)===Math.sign(tot)?' verso il traguardo':''):''}</span></h3>
   <div class="track"><i style="width:${pct}%"></i></div>
-  <div class="meta"><span>partita da ${fmt(da)}</span><span>ora ${fmt(now)}</span><span>traguardo ${fmt(a)}</span></div></div>`}).join('');
- const wks=[];for(let i=5;i>=0;i--){const m=parse(thisWk);m.setDate(m.getDate()-7*i);const k=dkey(m);if(planFor(k).length)wks.push(k)}
+  <div class="meta"><span>partita da ${fmt(da)}</span><span>ora ${fmt(now)}</span><span>traguardo ${fmt(a)}</span></div>${spark(i)}</div>`}).join('');
+ const wks=[];if(S.start)for(let k=S.start;k<=lastWk();k=addD(k,7))if(planFor(k).length)wks.push(k);
  const sw=actStats(thisWk),pw=sw.prog?sw.fatte/sw.prog:0;
- $('actProg').innerHTML=wks.length?`<div class="ringrow" style="margin-bottom:10px">${ring(pw,80)}<p class="q" style="margin:0">Questa settimana<small>${sw.fatte} azioni fatte su ${sw.prog} in programma finora</small></p></div>`+wks.map(k=>{const s=actStats(k),p=s.prog?Math.round(s.fatte/s.prog*100):0;
-  return `<div class="bar"><em style="width:64px">${dlabel(parse(k))}</em><b class="now" style="width:${p*0.6}%"></b>${p}%</div>`}).join('')+'<p class="hint" style="margin:8px 0 0">Percentuale sulle azioni dei giorni già passati (la domenica non conta).</p>'
-  :'<p class="hint" style="margin:0">Quando scrivi il tuo action plan, qui vedi quante azioni porti a casa.</p>';
- const p=avgDays(dk.slice(0,7)),n=avgDays(last7());
- $('prima').innerHTML=dk.length<2?'<p class="hint">Dopo qualche giorno di voti qui vedi il tuo prima e ora.</p>':VOTI.map((q,i)=>{
-  const d=(n[i]!=null&&p[i]!=null)?n[i]-p[i]:null;
-  return `<div class="pair"><p>${q[0]}<span class="${d>0?'up':''}">${d==null?'':(d>0?'+':'')+fmt(d)}</span></p>
-  <div class="bar"><em>prima</em><b style="width:${(p[i]||0)*8}%"></b>${fmt(p[i])}</div>
-  <div class="bar"><em>ora</em><b class="now" style="width:${(n[i]||0)*8}%"></b>${fmt(n[i])}</div></div>`}).join('');
- drawTrend();
+ $('actProg').innerHTML=wks.length?`<div class="ringrow" style="margin-bottom:10px">${ring(pw,80)}<p class="q" style="margin:0">Questa settimana<small>${sw.fatte} azioni fatte su ${sw.prog} in programma finora</small></p></div>`+wks.slice(-8).map(k=>{const s=actStats(k),p=s.prog?Math.round(s.fatte/s.prog*100):0;
+  return `<div class="bar"><em style="width:64px">Sett. ${wn(k)}</em><b class="now" style="width:${p*0.6}%"></b>${p}%</div>`}).join('')+'<p class="hint" style="margin:8px 0 0">Sulle azioni dei giorni già passati (la domenica non conta). Le spunte sono facoltative.</p>'
+  :'<p class="hint" style="margin:0">Quando scrivi il tuo action plan e spunti le azioni, qui vedi quante ne porti a casa.</p>';
+ const keys=Object.keys(CP).filter(k=>(S.cp[k]||[]).some(Boolean));
+ $('prima').innerHTML=!keys.length?'<p class="hint" style="margin:0">I tuoi 5 voti di partenza li dai nel passo 0.</p>':VOTI.map((q,i)=>{
+  const vs=keys.map(k=>S.cp[k][i]),f=vs[0],l=vs[vs.length-1],dlt=(keys.length>1&&f&&l)?l-f:null;
+  return `<div class="pair"><p>${q[0]}<span class="${dlt>0?'up':''}">${dlt==null?'':(dlt>0?'+':'')+fmt(dlt)}</span></p>`+
+  keys.map((k,j)=>`<div class="bar"><em>${['inizio','metà','fine'][Object.keys(CP).indexOf(k)]}</em><b class="${j?'now':''}" style="width:${(S.cp[k][i]||0)*7}%"></b>${fmt(S.cp[k][i])}</div>`).join('')+'</div>'}).join('');
 }
-const svg=$('trend');
-function drawTrend(){
- const W=svg.clientWidth||320,H=150,pl=26,pr=8,pt=10,pb=22;
- const dk=Object.keys(S.days).filter(k=>S.days[k].some(Boolean)).sort().slice(-42);
- if(dk.length<2){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="14" fill="currentColor" opacity=".6">Il grafico appare dal secondo giorno</text>`;return}
- const t0=parse(dk[0]).getTime(),t1=parse(dk[dk.length-1]).getTime(),span=Math.max(1,t1-t0);
- const x=k=>pl+(parse(k).getTime()-t0)/span*(W-pl-pr),y=v=>pt+(10-v)/9*(H-pt-pb);
- const pts=dk.map(k=>{const vs=S.days[k].filter(Boolean);return[x(k),y(vs.reduce((a,b)=>a+b,0)/vs.length)]});
- const grid=[1,5,10].map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--soft)">${v}</text>`).join('');
- const path='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
- const lbl=[dk[0],dk[dk.length-1]].map((k,j)=>`<text x="${j?W-pr:pl}" y="${H-4}" text-anchor="${j?'end':'start'}" font-size="12" fill="var(--soft)">${dlabel(parse(k))}</text>`).join('');
- const lp=pts[pts.length-1];
- svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
- svg.innerHTML=grid+`<path d="${path}" fill="none" stroke="var(--eu)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${lp[0]}" cy="${lp[1]}" r="5" fill="var(--eu)"/>`+lbl;
-}
-const ro=new ResizeObserver(drawTrend);ro.observe(svg);
 
 /* --- Fondamentali --- */
 const list=a=>'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
@@ -472,7 +626,7 @@ const block=b=>(b.h?`<h4>${esc(b.h)}</h4>`:'')+(b.p?`<p>${esc(b.p)}</p>`:'')+(b.
 $('pcards').innerHTML=SCHEDE.map((s,i)=>{const c=COL[s.n];return `<button class="pcard" data-i="${i}" style="background:${c[0]};color:${c[1]}">${icon(s.n,44)}<span><b>${i+1} · ${esc(s.n)}</b><small>${esc(s.t)}</small></span><i>›</i></button>`}).join('');
 function openScheda(i){
  const s=SCHEDE[i],c=COL[s.n];
- $('fondView').innerHTML=`<button class="back" data-back>‹ I fondamentali</button>
+ $('fondView').innerHTML=`<button class="back" data-back>‹ I 6 pilastri</button>
  <div class="band" style="background:${c[0]};color:${c[1]}"><div><div style="font:500 13px 'DM Sans';opacity:.85">Pilastro ${i+1} di 6</div><h1>${esc(s.n)}</h1><p>${esc(s.t)}</p></div>${icon(s.n,64)}</div>
  <h2>1 · Perché in menopausa</h2><p>${esc(s.perche)}</p>
  <h2>2 · La tua giornata con il sole</h2>${sunCircle(-1,true)}<ul class="fasi">${s.giornata.map((g,k)=>`<li><b>${FASI_SOLE[k]}</b>${esc(g)}</li>`).join('')}</ul>
@@ -482,14 +636,14 @@ function openScheda(i){
  <h2>6 · Da dove parti</h2><p>${esc(s.parti)}</p>
  <h2>7 · Agisce anche su</h2><p>${s.su.map(p=>`<button class="chip" data-go="${SCHEDE.findIndex(x=>x.n===p)}" style="background:${COL[p][0]};color:${COL[p][1]}">${esc(p)} ›</button>`).join('')}</p>
  ${s.extra?.length?`<details class="card" style="margin-top:20px"><summary>Per approfondire</summary>${s.extra.map(block).join('')}</details>`:''}
- ${i<5?`<button class="btn alt" data-go="${i+1}">Pilastro ${i+2}: ${esc(SCHEDE[i+1].n)} ›</button>`:''}<button class="btn" data-back>‹ Torna ai fondamentali</button>`;
+ ${i<5?`<button class="btn alt" data-go="${i+1}">Pilastro ${i+2}: ${esc(SCHEDE[i+1].n)} ›</button>`:''}<button class="btn" data-back>‹ Torna ai 6 pilastri</button>`;
  swap(true);
 }
 function openGuida(){
- $('fondView').innerHTML=`<button class="back" data-back>‹ I fondamentali</button>
+ $('fondView').innerHTML=`<button class="back" data-back>‹ I 6 pilastri</button>
  <h1>La giornata ideale Restart</h1><p class="lead">Allinea la tua energia al ciclo del sole. Sei pilastri, un solo sistema, ognuno nel momento giusto della giornata.</p>
  <p class="hint">Daniele Tarozzi, il coach, traduce il quadro in azioni e ti accompagna ai risultati. Valentina Salvatori, il medico, fotografa, valuta e valida il quadro medico.</p>`+
- GUIDA.map((c,i)=>`<h2>${i+1} · ${esc(c.h)}</h2>`+(c.h==='La giornata in sei fasi'?sunCircle(-1,true):'')+c.b.map(block).join('')+(c.schede?SCHEDE.map((s,k)=>`<button class="chip" data-go="${k}" style="background:${COL[s.n][0]};color:${COL[s.n][1]}">${k+1} · ${esc(s.n)} ›</button>`).join(''):'')).join('')+'<button class="btn" data-back>‹ Torna ai fondamentali</button>';
+ GUIDA.map((c,i)=>`<h2>${i+1} · ${esc(c.h)}</h2>`+(c.h==='La giornata in sei fasi'?sunCircle(-1,true):'')+c.b.map(block).join('')+(c.schede?SCHEDE.map((s,k)=>`<button class="chip" data-go="${k}" style="background:${COL[s.n][0]};color:${COL[s.n][1]}">${k+1} · ${esc(s.n)} ›</button>`).join(''):'')).join('')+'<button class="btn" data-back>‹ Torna ai 6 pilastri</button>';
  swap(true);
 }
 function swap(v){$('fondHome').hidden=v;$('fondView').hidden=!v;scrollTo(0,0)}
@@ -502,25 +656,31 @@ $('fondView').addEventListener('click',e=>{const b=e.target.closest('[data-go],[
 let armed=null;
 function confirmTwice(id){if(armed===id){armed=null;$('resetAsk').classList.remove('show');return true}armed=id;$('resetAsk').classList.add('show');setTimeout(()=>{armed=null;$('resetAsk').classList.remove('show')},5000);return false}
 $('demo').addEventListener('click',()=>{
- if(!S.demo&&(Object.keys(S.days).length||Object.keys(S.plans).length)&&!confirmTwice('demo'))return;
- const days={},weeks={},plans={},done={};
- for(let i=34;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dkey(d),p=(34-i)/34;
-  days[k]=[5,4,5,4,4].map((b,j)=>Math.max(1,Math.min(10,Math.round(b+p*(3+j%2)+(Math.sin(i*1.7+j)*1.2)))))}
- const g=[[88,87.4],[87.4,86.9],[86.9,86.1],[86.1,85.6],[85.6,85]],kg=[[71,70.6],[70.6,70.3],[70.3,69.8],[69.8,69.6],[69.6,69.1]],mg=[[33,32.9],[32.9,32.6],[32.6,32.4],[32.4,32.4],[32.4,32.1]];
+ if(!S.demo&&(S.start||Object.keys(S.plans).length)&&!confirmTwice('demo'))return;
+ const D=fresh(),st=addD(thisWk,-42);
+ D.demo=true;D.start=st;
+ D.p0={t:[true,true,true],m:{peso:'71',mg:'33',giro:'88'},call:true,vd:addD(st,-4),visita:true};
+ D.goals=[{n:'Girovita',u:'cm',da:'88',a:'80',dt:addD(st,83),sig:'Rientro nei jeans di due anni fa e il cuore lavora meglio.'},{n:'Peso',u:'kg',da:'71',a:'66',dt:addD(st,83),sig:'Salgo le scale senza fiatone.'},{n:'Massa grassa',u:'%',da:'33',a:'30',dt:addD(st,83),sig:'Più muscolo, ossa più forti.'}];
+ D.why={r:['Più energia per me e per le mie cose','Mi sveglio carica e mi piaccio allo specchio','Per mia figlia e per i miei nipoti','Perché adesso ho tempo per me','Continuerei a sentirmi spenta'],top:['Svegliarmi carica e piacermi allo specchio','Esserci, in forma, per i miei nipoti','Smettere di sentirmi spenta']};
+ D.cp={c0:[5,4,5,5,4],c6:[8,7,8,8,7]};
+ const g=[88,87.2,86.5,86.1,85.2,84.6,84.1],kg=[71,70.5,70.1,69.8,69.3,69,68.6],mg=[33,32.8,32.5,32.4,32,31.8,31.5];
  const base=[{id:'d1',t:"2 bicchieri d'acqua a digiuno al risveglio",p:'Idratazione',f:0},{id:'d2',t:'Prima Colazione da Regina',p:'Alimentazione',f:0},{id:'d3',t:'Merenda Stabilizzante',p:'Alimentazione',f:1},{id:'d4',t:'Luci basse e niente schermi dopo cena',p:'Sonno e luce',f:2}];
- for(let i=4;i>=0;i--){const m=monday(new Date());m.setDate(m.getDate()-7*i);const j=4-i,k=dkey(m);
-  weeks[k]={g:[g[j].map(String),kg[j].map(String),mg[j].map(String)]};
-  plans[k]=base.slice(0,2+Math.min(2,j));
-  weekDays(k).slice(0,6).forEach((d,n)=>{if(d<today)done[d]=plans[k].filter((a,z)=>(n+z+j)%4!==0||j>2).map(a=>a.id)})}
- S={goals:[{n:'Girovita',u:'cm',da:'88',a:'80'},{n:'Peso',u:'kg',da:'71',a:'66'},{n:'Massa grassa',u:'%',da:'33',a:'30'}],weeks,days,plans,done,demo:true};
- save();all();
+ for(let j=0;j<=6;j++){const k=addD(st,7*j);
+  if(j<6)D.weeks[k]={g:[[g[j],g[j+1]].map(String),[kg[j],kg[j+1]].map(String),[mg[j],mg[j+1]].map(String)]};
+  else D.weeks[k]={g:[[String(g[j]),''],[String(kg[j]),''],[String(mg[j]),'']]};
+  D.plans[k]=base.slice(0,2+Math.min(2,j));
+  weekDays(k).slice(0,6).forEach((d,n)=>{if(d<today)D.done[d]=D.plans[k].filter((a,z)=>(n+z+j)%4!==0||j>3).map(a=>a.id)});
+  if(j<6)D.deb[k]={ok:'La colazione con le proteine: niente fame a metà mattina.',cambio:'Preparo la merenda la sera prima.',vitt:'Girovita giù di un altro centimetro!'}}
+ S=D;wk=thisWk;save();all();show('percorso');
 });
-$('reset').addEventListener('click',()=>{if(!confirmTwice('reset'))return;S=fresh();save();all()});
+$('reset').addEventListener('click',()=>{if(!confirmTwice('reset'))return;S=fresh();wk=thisWk;save();all();show('percorso')});
 
 /* nav */
-function show(s){document.querySelectorAll('section').forEach(x=>x.classList.toggle('on',x.id===s));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));if(s==='progressi')drawProg();if(s==='fondamentali')swap(false);scrollTo(0,0)}
+function show(s){document.querySelectorAll('section').forEach(x=>x.classList.toggle('on',x.id===s));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));
+ if(s==='progressi')drawProg();if(s==='settimana')drawWeek();if(s==='percorso')closeStep();if(s==='fondamentali')swap(false);scrollTo(0,0)}
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.s)});
-function all(){drawToday();drawVoti();drawWeek();drawGoalsEdit();drawProg()}
+function all(){drawHome();drawWeek();drawProg()}
+if(S.start&&started())wk=lastWk();
 all();
 /* installazione */
 {
@@ -539,8 +699,10 @@ all();
  addEventListener('appinstalled',()=>{$('inst').hidden=true});
  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
+
 if(!mem)$('hello').textContent='Attenzione: questo browser non salva i dati. Apri il link in Safari o Chrome.';
 }
+
 </script>
 </body>
 </html>
