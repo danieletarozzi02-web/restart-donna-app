@@ -145,6 +145,39 @@ h3.sub{font:800 18px Outfit;margin:22px 0 2px}
 .intro{border-left:4px solid var(--eu);padding:2px 0 2px 14px;margin:6px 0 18px;font-size:18px;line-height:1.5}
 .intro p{margin:6px 0}
 .top{font:700 13px "DM Sans";color:var(--soft);margin:6px 0 0}
+textarea{width:100%;min-height:84px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:10px 12px;font:16px/1.4 "DM Sans";resize:vertical}
+textarea:focus-visible{outline:3px solid var(--mo);outline-offset:2px}
+.step{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:8px 0;cursor:pointer;font:inherit}
+.step b{display:block;font:700 17px/1.2 Outfit}
+.step small{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.step .dot{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 16px Outfit;border:2px solid var(--line);color:var(--soft)}
+.step.ok .dot{background:var(--eu);border-color:var(--eu);color:#FBF8F3}
+.step.cur{border:2px solid var(--eu)}
+.step.cur .dot{border-color:var(--eu);color:var(--eut)}
+.step.lock{opacity:.55;cursor:default}
+.step i{font-style:normal;margin-left:auto;font-size:20px;color:var(--soft)}
+.rotta{background:#33251D;color:#F2ECE3;border-radius:18px;padding:18px;margin:12px 0}
+.rotta .lbl{font:700 12px "DM Sans";letter-spacing:.08em;text-transform:uppercase;color:#A5BFAD;margin:0 0 6px}
+.rotta ol{margin:0 0 4px;padding-left:20px}.rotta li{margin:4px 0;font-weight:500}
+.rotta .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.rotta .nums div{background:rgba(242,236,227,.08);border-radius:12px;padding:10px}
+.rotta .nums b{display:block;font:800 22px/1 Outfit}
+.rotta .nums span{display:block;font-size:12px;opacity:.8;margin-top:4px}
+.tool{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.tool:first-of-type{border-top:0}
+.tool p{margin:0;flex:1}.tool p small{display:block;color:var(--soft);font-size:14px}
+.tool a{color:var(--mot);font-weight:700;font-size:15px}
+.wa{background:#4E6357;color:#FBF8F3}
+.sentence{font:700 18px/1.3 Outfit;color:var(--eut);margin:10px 0 0}
+.checkrow{display:flex;align-items:center;gap:10px;margin:10px 0 0}
+.checkrow p{margin:0}
+svg.spark{width:100%;height:56px;display:block;margin-top:6px}
+.note{font-size:13px;color:var(--soft);font-style:italic}
+h3.sub{font:800 18px Outfit;margin:22px 0 2px}
+.intro{border-left:4px solid var(--eu);padding:2px 0 2px 14px;margin:6px 0 18px;font-size:18px;line-height:1.5}
+.intro p{margin:6px 0}
+.top{font:700 13px "DM Sans";color:var(--soft);margin:6px 0 0}
+.fsel{width:auto;height:40px;flex:none;font-size:14px;padding:0 6px;max-width:118px}
 [hidden]{display:none!important}
 .inst{border:2px solid var(--eu)}.inst ol{padding-left:22px;margin:8px 0}.inst li{margin:8px 0}.inst b{white-space:nowrap}
 nav button{font-size:15px;max-width:186px}
@@ -180,10 +213,11 @@ nav button{font-size:15px;max-width:186px}
 <div id="wkOpen">
 <h1 id="wkTitle">La tua settimana</h1>
 <div class="week"><button id="prevW" aria-label="Settimana prima">‹</button><b id="weekLbl"></b><button id="nextW" aria-label="Settimana dopo">›</button></div>
-<h2>Lunedì · il tuo action plan</h2>
-<p class="hint">Scegli 3-5 azioni, ognuna al servizio di uno dei tuoi 3 numeri. Al massimo due abitudini nuove a settimana. La domenica è libera.</p>
+<div id="wkFocus"></div>
+<h2>Lunedì · le azioni in agenda</h2>
 <div class="card" id="plan"></div>
-<button class="btn alt" id="openPick">+ Aggiungi un'azione</button>
+<button class="btn alt" id="openPick">+ Aggiungi un'azione tua</button>
+<div class="card"><label for="premio" style="margin-top:0">Il mio premio se rispetto il piano (lo scegli tu, mai cibo)</label><input id="premio" placeholder="es. un massaggio, un profumo, un'uscita"></div>
 <div class="card picker" id="picker">
 <p class="q">In che momento la fai?</p>
 <div class="seg" id="segFase"></div>
@@ -330,6 +364,22 @@ const TOOLS=[
  ['Cardiofrequenzimetro','Una fascia o un orologio: ti dice se cammini nella zona giusta.','https://www.amazon.it/s?k=cardiofrequenzimetro']];
 const WHY=['Cosa ti darà arrivare a questi numeri?','Il giorno che ci arrivi: come ti senti, cosa fai che oggi non fai?','Per chi altro lo fai, oltre che per te?','Perché adesso, e non tra un anno?','Cosa succede se lasci le cose come stanno?'];
 const DEB=[['ok','Cosa ha funzionato questa settimana?'],['cambio','Cosa cambio la prossima settimana?'],['vitt','La mia vittoria della settimana (anche piccola)']];
+/* azioni della settimana date dal coach (piano del videocorso, 24/11 + modifiche 26/11). o = solo quella settimana */
+COL['Misure']=['#6E8878','#FBF8F3'];
+const WEEK_ACT={
+ 1:[['Pesata ogni mattina, dopo la pipì e prima di bere','Misure',0],["2 bicchieri d'acqua a digiuno al risveglio",'Idratazione',0],['Prenota gli esami del sangue','Misure',0,1]],
+ 2:[['Rileggi i tuoi 3 perché','Socialità e scopo',0],['Sessione Brucia Grassi: camminata in zona, 3 volte','Movimento',1],['Merenda Stabilizzante','Alimentazione',1]],
+ 3:[["Finire la mia bottiglia d'acqua da 1,5 lt",'Idratazione',1],['Voto alla fame della sera, da 1 a 10','Alimentazione',2]],
+ 4:[["Luce naturale entro un'ora dal risveglio",'Sonno e luce',0],['Cena Light, almeno 3 sere','Alimentazione',2],['Stessi orari di sonno e sveglia','Sonno e luce',3]],
+ 5:[['Sessione Crea Muscoli, 2 volte, livello 1','Movimento',0],['Test della sedia','Misure',0,1]],
+ 6:[['Prima Colazione da Regina, con le proteine','Alimentazione',0],['Il minuto di respiro, 3 volte al giorno','Gestione dello stress',1],['Voto allo stress della sera, da 1 a 10','Gestione dello stress',2]],
+ 7:[["Un'ora solo per me, scritta in agenda",'Socialità e scopo',1],['Sessione Stretch & Mobility, 2 sere','Movimento',2],['Le 20 domande della mappa del tesoro','Socialità e scopo',1,1]],
+ 8:[['Rimisura: pesata, girovita, test della sedia','Misure',0,1],['Scrivi le 3 azioni che ti hanno dato di più','Socialità e scopo',2,1]],
+ 9:[['Riprendi un\u2019azione che avevi lasciato','Socialità e scopo',1,1]],
+ 10:[['Scrivi il tuo piano B: la tua versione minima','Socialità e scopo',2,1],['Usa il piano B un giorno apposta','Socialità e scopo',1,1]],
+ 11:[['Racconta a un\u2019amica cosa hai imparato','Socialità e scopo',1,1],['Scrivi le 3 cose che porti con te','Socialità e scopo',2,1],['Prenota gli esami di fine percorso','Misure',0,1]],
+ 12:[['Rifai gli esami del sangue','Misure',0,1],['L\u2019ultima fotografia: i tuoi numeri e i 5 voti','Misure',0,1]]};
+const WEEK_NOTE={1:'Il cosa: i tuoi 3 numeri con una data.',2:'Il perché: le tue ragioni.',3:'Alimentazione e idratazione',4:'Sonno e luce',5:'Movimento',6:'Gestione dello stress',7:'Socialità e scopo',8:'Rimisurati',9:'Ripeti: ora scegli tu',10:'Il piano B',11:'Insegnalo',12:'Il bilancio finale'};
 const GOALS_DEF=[{n:'Girovita',u:'cm',da:'',a:'',dt:'',sig:''},{n:'Peso',u:'kg',da:'',a:'',dt:'',sig:''},{n:'Massa grassa',u:'%',da:'',a:'',dt:'',sig:''}];
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -366,19 +416,23 @@ let wk=thisWk;
 function clampWk(){if(!S.start)return;if(wk<S.start)wk=S.start;if(wk>lastWk())wk=lastWk()}
 
 /* --- stato dei passi --- */
-const done0=()=>S.p0.t.every(Boolean)&&num(S.p0.m.peso)!=null&&num(S.p0.m.giro)!=null&&(S.cp.c0||[]).filter(Boolean).length===5&&S.p0.visita;
+const done0=()=>S.p0.t.every(Boolean)&&num(S.p0.m.peso)!=null&&num(S.p0.m.giro)!=null&&(S.cp.c0||[]).filter(Boolean).length===5&&S.p0.visita&&!!S.start;
 const done1=()=>S.goals.every(g=>g.n&&num(g.da)!=null&&num(g.a)!=null);
-const done2=()=>S.why.top.filter(x=>x.trim()).length===3&&!!S.start;
+const done2=()=>S.why.top.filter(x=>x.trim()).length===3;
 function latestFor(i){
  for(const k of Object.keys(S.weeks).sort().reverse()){const g=S.weeks[k].g[i];const v=num(g?.[1])??num(g?.[0]);if(v!=null)return v}
  return num(S.goals[i].da);
 }
 
 /* --- action plan --- */
+function presc(n){return (WEEK_ACT[n]||[]).map((a,i)=>({id:'w'+n+'_'+i,t:a[0],p:a[1],f:a[2],o:!!a[3],c:1,w:n}))}
 function planFor(k){
  if(S.plans[k])return S.plans[k];
  const prev=Object.keys(S.plans).filter(x=>x<k&&S.plans[x].length).sort().pop();
- return prev?S.plans[prev]:[];
+ const base=(prev?S.plans[prev]:[]).filter(a=>!a.o).map(a=>({...a}));
+ const n=S.start?wn(k):0;
+ presc(n).forEach(a=>{if(!base.some(b=>b.t===a.t))base.push(a)});
+ return base;
 }
 function ensurePlan(k){if(!S.plans[k])S.plans[k]=planFor(k).map(a=>({...a}));return S.plans[k]}
 
@@ -428,15 +482,19 @@ $('oggiBox').addEventListener('click',e=>{
  S.done[today]=d;save();drawOggi();
 });
 function drawSteps(){
- const d=[done0(),done1(),done2()],first=d.indexOf(false);
- const st=[['0','Prima di partire','Strumenti, prima misura, call gratuita e visita'],['1','Il cosa','I tuoi 3 numeri: da dove parti, dove arrivi'],['2','Il perché','Le tue ragioni: il carburante del percorso']];
- let h='<h3 class="sub">Le fondamenta</h3><p class="hint" style="margin:2px 0 6px">La parte più importante. Più è chiaro cosa vuoi e perché lo vuoi, più è facile agire. Prenditi il tempo per farle bene.</p>'+st.map((s,i)=>`<button class="step ${d[i]?'ok':''} ${i===first?'cur':''}" data-step="${i}"><span class="dot">${d[i]?'✓':s[0]}</span><span><b>Passo ${s[0]} · ${s[1]}</b><small>${s[2]}</small></span><i>›</i></button>`).join('');
- const n=curN();
- h+='<h3 class="sub">Le 12 settimane · Programma, agisci, debriefing</h3><p class="hint" style="margin:2px 0 6px">Lunedì programmi, durante la settimana agisci, domenica fai il debriefing. Ogni settimana, sempre uguale: è il metodo che ti porta al risultato.</p>';
- for(let w=1;w<=12;w++){
-  const k=S.start?addD(S.start,7*(w-1)):'',open=S.start&&k<=thisWk,isCur=open&&w===n,past=open&&w<n;
-  const extra=w===6?' · + i tuoi 5 voti di metà':w===12?' · + i tuoi 5 voti di fine':'';
-  const sub=!S.start?'Si apre dopo il passo 2':open?(isCur?'Questa settimana':'Dal '+klabel(k))+extra:'Si apre lunedì '+klabel(k)+extra;
+ const n=curN(),wkK=w=>S.start?addD(S.start,7*(w-1)):'';
+ const when=w=>{if(!S.start)return 'Si apre quando scegli la data di partenza';const k=wkK(w);return k<=thisWk?(w===n?'Questa settimana':'Dal '+klabel(k)):'Da lunedì '+klabel(k)};
+ const f=[[0,'Passo 0 · Prima di partire','Strumenti, prima misura, call gratuita, visita e data di partenza',done0(),'0'],
+  [1,'Settimana 1 · Il cosa','I tuoi 3 numeri, chiari e con una data · '+when(1),done1(),'1'],
+  [2,'Settimana 2 · Il perché','Le tue ragioni, il carburante del percorso · '+when(2),done2(),'2']];
+ const first=f.findIndex(x=>!x[3]);
+ let h='<h3 class="sub">Le fondamenta</h3><p class="hint" style="margin:2px 0 6px">La parte più importante. Più è chiaro cosa vuoi e perché lo vuoi, più è facile agire. Prenditi il tempo per farle bene.</p>'+
+ f.map((x,i)=>`<button class="step ${x[3]?'ok':''} ${i===first?'cur':''}" data-step="${x[0]}"><span class="dot">${x[3]?'✓':x[4]}</span><span><b>${x[1]}</b><small>${x[2]}</small></span><i>›</i></button>`).join('');
+ h+='<h3 class="sub">Dalla settimana 3 · Programma, agisci, debriefing</h3><p class="hint" style="margin:2px 0 6px">Lunedì metti in agenda le azioni della settimana, durante la settimana agisci, domenica fai il debriefing. Sempre uguale: è il metodo che ti porta al risultato.</p>';
+ for(let w=3;w<=12;w++){
+  const k=wkK(w),open=S.start&&k<=thisWk,isCur=open&&w===n,past=open&&w<n;
+  const extra=w===6?' · + i 5 voti di metà':w===12?' · + i 5 voti di fine':'';
+  const sub=WEEK_NOTE[w]+' · '+(!S.start?'si apre dopo il passo 0':open?(isCur?'questa settimana':'dal '+klabel(k)):'si apre lunedì '+klabel(k))+extra;
   h+=`<button class="step ${past?'ok':''} ${isCur?'cur':''} ${open?'':'lock'}" ${open?`data-wk="${k}"`:'disabled'}><span class="dot">${past?'✓':open?w:'🔒'}</span><span><b>Settimana ${w}</b><small>${sub}</small></span>${open?'<i>›</i>':''}</button>`;
  }
  $('steps').innerHTML=h;
@@ -456,12 +514,12 @@ function drawHome(){
 }
 
 /* --- Percorso: i passi --- */
-function band(n,t,s,intro){return `<button class="back" data-pback>‹ Il percorso</button><div class="band" style="background:#33251D;color:#F2ECE3"><div><div style="font:500 13px 'DM Sans';opacity:.85">Le fondamenta · Passo ${n} di 3</div><h1>${t}</h1><p>${s}</p></div></div><div class="intro">${intro}</div>`}
+function band(n,t,s,intro){return `<button class="back" data-pback>‹ Il percorso</button><div class="band" style="background:#33251D;color:#F2ECE3"><div><div style="font:500 13px 'DM Sans';opacity:.85">Le fondamenta · ${n?'Settimana '+n:'Prima di partire'}</div><h1>${t}</h1><p>${s}</p></div></div><div class="intro">${intro}</div>`}
 function openStep(i){
  let h='';
  if(i===0){
   const p=S.p0;
-  h=band(0,'Prima di partire','Cinque cose, una volta sola.','<p>Chi costruisce una casa non parte dal tetto. Parte dalle fondamenta, ed è lì che decide quanto in alto potrà arrivare.</p><p>Gli strumenti ti danno numeri veri, non sensazioni. La call e la visita ti danno chiarezza su dove sei oggi. Senza questo, ogni sforzo è un tiro al buio. Con questo, ogni settimana diventa una prova di quello che sai fare.</p>')+
+  h=band(0,'Prima di partire','Sei cose, una volta sola.','<p>Chi costruisce una casa non parte dal tetto. Parte dalle fondamenta, ed è lì che decide quanto in alto potrà arrivare.</p><p>Gli strumenti ti danno numeri veri, non sensazioni. La call e la visita ti danno chiarezza su dove sei oggi. Senza questo, ogni sforzo è un tiro al buio. Con questo, ogni settimana diventa una prova di quello che sai fare.</p>')+
   `<h2>1 · I tuoi 3 strumenti</h2><div class="card">${TOOLS.map((t,k)=>`<div class="tool"><button class="tick ${p.t[k]?'on':''}" data-tool="${k}" aria-pressed="${p.t[k]}" aria-label="Ce l'ho: ${t[0]}">${p.t[k]?'✓':''}</button><p><b>${t[0]}</b><small>${t[1]}</small><a href="${t[2]}" target="_blank" rel="noopener">Vedi un esempio su Amazon ›</a></p></div>`).join('')}
   <p class="note" style="margin:10px 0 0">I link sono solo un'indicazione: noi non ci guadagniamo nulla. Va bene anche quello che hai già in casa. Spunta quando ce l'hai.</p></div>
   <h2>2 · La tua prima misura</h2><p class="hint">Al mattino, dopo la pipì e prima di bere. Il girovita all'altezza dell'ombelico, a fine espirazione, metro dritto e non stretto.</p>
@@ -474,7 +532,9 @@ function openStep(i){
   <a class="btn wa" style="text-align:center;line-height:52px;text-decoration:none" href="${wa('Ciao Dani, vorrei prenotare la visita a quattro mani di Restart Donna.')}" target="_blank" rel="noopener">Prenota la visita su WhatsApp</a>
   <label for="vd">Data della visita</label><input id="vd" type="date" value="${esc(p.vd)}">
   <div class="checkrow"><button class="tick ${p.visita?'on':''}" data-flag="visita" aria-pressed="${p.visita}" aria-label="Visita fatta">${p.visita?'✓':''}</button><p>Visita fatta</p></div></div>
-  <button class="btn" data-step="1">Passo 1: il cosa ›</button>`;
+  <h2>6 · Quando parti?</h2><p class="hint">Il percorso dura 12 settimane: le prime due per il cosa e il perché, poi le azioni. Ogni lunedì si apre la settimana nuova.</p>
+  <div class="card"><label for="startD">Il lunedì della settimana 1</label><input id="startD" type="date" value="${esc(S.start||nextMon())}"><button class="btn small" id="go">Salva la data</button><p class="done" id="goOk">Salvata: si parte lunedì ${klabel(S.start)}.</p></div>
+  <button class="btn" data-step="1">Settimana 1: il cosa ›</button>`;
  }else if(i===1){
   S.goals.forEach(g=>{if(g.da==='')g.da={Girovita:S.p0.m.giro,Peso:S.p0.m.peso,'Massa grassa':S.p0.m.mg}[g.n]||''});save();
   h=band(1,'Il cosa','I tuoi 3 numeri, chiari e con una data.','<p>«Voglio stare meglio» non ti porta da nessuna parte. «Il 15 marzo il mio girovita è 84 cm» sì: il cervello sa esattamente dove andare, e ogni settimana vede se ci si sta avvicinando.</p><p>Il cosa parla alla tua testa: un bersaglio preciso, misurabile, con una data. Più è chiaro, più è vicino.</p>')+
@@ -485,16 +545,14 @@ function openStep(i){
   <label>Entro il</label><input data-k="dt" type="date" value="${esc(g.dt)}">
   <label>Cosa significa per me questo numero</label><textarea data-k="sig" placeholder="es. rientro nei jeans di due anni fa e il cuore lavora meglio">${esc(g.sig)}</textarea>
   <p class="sentence" data-sent="${k}"></p></div>`).join('')+
-  `<button class="btn" data-step="2">Passo 2: il perché ›</button>`;
+  `<button class="btn" data-step="2">Settimana 2: il perché ›</button>`;
  }else{
   h=band(2,'Il perché','Il carburante che ti tiene sulla rotta.','<p>Il numero ti dice dove andare. Il perché ti fa alzare dal divano quando piove, quando sei stanca, quando nessuno ti guarda.</p><p>Il perché parla alle tue emozioni, ed è l\u2019emozione che fa agire. Un perché forte rende facile anche il come. Non scrivere le ragioni giuste: scrivi le tue, quelle che ti fanno battere il cuore.</p>')+
   `<p class="hint">Rispondi di getto, con parole semplici. Non c\u2019è una risposta sbagliata.</p>`+
   WHY.map((q,k)=>`<div class="card"><p class="q">${k+1} · ${q}</p><textarea data-why="${k}">${esc(S.why.r[k])}</textarea></div>`).join('')+
   `<h2>Le tue 3 ragioni più forti</h2><p class="hint">Rileggi le risposte e scrivi le 3 che ti toccano di più, in poche parole. Le trovi sempre in cima all'app.</p>
   <div class="card">${[0,1,2].map(k=>`<label for="top${k}">Ragione ${k+1}</label><input id="top${k}" data-top="${k}" value="${esc(S.why.top[k])}">`).join('')}</div>
-  <h2>Quando parti?</h2><p class="hint">12 settimane. Ogni lunedì si apre la settimana nuova.</p>
-  <div class="card"><label for="startD">Il lunedì della settimana 1</label><input id="startD" type="date" value="${esc(S.start||nextMon())}"></div>
-  <button class="btn" id="go">Salva e parti</button>`;
+  <button class="btn" data-pback>Fatto: torna al percorso</button>`;
  }
  $('pView').innerHTML=h;$('pHome').hidden=true;$('pView').hidden=false;scrollTo(0,0);
  if(i===1)S.goals.forEach((_,k)=>sent(k));
@@ -508,7 +566,7 @@ $('pView').addEventListener('click',e=>{
  if(b.dataset.step)return openStep(+b.dataset.step);
  if(b.dataset.tool!=null){const k=+b.dataset.tool;S.p0.t[k]=!S.p0.t[k];save();b.classList.toggle('on',S.p0.t[k]);b.textContent=S.p0.t[k]?'✓':'';b.setAttribute('aria-pressed',S.p0.t[k]);return}
  if(b.dataset.flag){const f=b.dataset.flag;S.p0[f]=!S.p0[f];save();b.classList.toggle('on',S.p0[f]);b.textContent=S.p0[f]?'✓':'';b.setAttribute('aria-pressed',S.p0[f]);return}
- if(b.id==='go'){const v=$('startD').value;if(v)S.start=dkey(monday(parse(v)));save();wk=S.start<=thisWk?lastWk():S.start;closeStep()}
+ if(b.id==='go'){const v=$('startD').value;if(!v)return;S.start=dkey(monday(parse(v)));save();wk=S.start<=thisWk?lastWk():S.start;$('goOk').textContent='Salvata: si parte lunedì '+klabel(S.start)+'.';$('goOk').classList.add('show')}
 });
 $('pView').addEventListener('input',e=>{
  const t=e.target;
@@ -524,11 +582,14 @@ $('pView').addEventListener('input',e=>{
 /* --- Settimana --- */
 let fase=0;
 function drawPlan(){
- const plan=planFor(wk);
- $('plan').innerHTML=plan.length?FASI_AP.map((f,fi)=>{const as=plan.filter(a=>a.f===fi);
-  return `<div class="phase">${f[0]}<span>${f[1]}</span></div>`+(as.length?as.map(a=>`<div class="act"><p>${esc(a.t)}<br>${tag(a.p)}</p><button class="x" data-id="${a.id}" aria-label="Togli ${esc(a.t)}">×</button></div>`).join(''):'<p class="hint" style="margin:2px 0 6px">Nessuna azione</p>')}).join('')
-  :'<p class="hint" style="margin:0">Nessuna azione per questa settimana. Aggiungi la prima: un\u2019abitudine piccola che sei sicura di fare.</p>';
+ const plan=planFor(wk),n=wn(wk);
+ const sel=a=>`<select class="fsel" data-fase="${a.id}" aria-label="Quando: ${esc(a.t)}">${FASI_AP.map((f,i)=>`<option value="${i}" ${a.f===i?'selected':''}>${f[0]}</option>`).join('')}</select>`;
+ const head=n<=8?`<p class="hint" style="margin:0 0 6px">Le azioni con <b>★</b> te le dà il coach questa settimana: mettile in agenda scegliendo il momento della giornata. Quelle delle settimane prima restano: sono le tue abitudini.</p>`:`<p class="hint" style="margin:0 0 6px">Da qui scegli tu: tieni le azioni che ti hanno dato di più e togli le altre.</p>`;
+ $('plan').innerHTML=head+(plan.length?FASI_AP.map((f,fi)=>{const as=plan.filter(a=>a.f===fi);
+  return `<div class="phase">${f[0]}<span>${f[1]}</span></div>`+(as.length?as.map(a=>{const nuova=a.c&&a.w===n;return `<div class="act"><p>${nuova?'<b>★</b> ':''}${esc(a.t)}<br>${tag(a.p)}${a.o?'<span class="tag" style="background:var(--line);color:var(--ink)">solo questa settimana</span>':''}</p>${sel(a)}${nuova&&n<=8?'':`<button class="x" data-id="${a.id}" aria-label="Togli ${esc(a.t)}">×</button>`}</div>`}).join(''):'<p class="hint" style="margin:2px 0 6px">Nessuna azione</p>')}).join('')
+  :'<p class="hint" style="margin:0">Nessuna azione per questa settimana. Aggiungi la prima: un\u2019abitudine piccola che sei sicura di fare.</p>');
 }
+$('plan').addEventListener('change',e=>{const t=e.target;if(!t.dataset.fase)return;const a=ensurePlan(wk).find(x=>x.id===t.dataset.fase);if(a){a.f=+t.value;save();drawPlan();drawOggi()}});
 $('plan').addEventListener('click',e=>{const b=e.target.closest('.x');if(!b)return;const p=ensurePlan(wk);p.splice(p.findIndex(a=>a.id===b.dataset.id),1);save();drawPlan();drawOggi()});
 $('segFase').innerHTML=FASI_AP.map((f,i)=>`<button data-f="${i}" class="${i===0?'on':''}">${f[0]}</button>`).join('');
 $('segFase').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fase=+b.dataset.f;$('segFase').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
@@ -545,7 +606,7 @@ function weekData(k){return S.weeks[k]||{g:[['',''],['',''],['','']]}}
 function drawWeek(){
  if(!S.start||!started()){
   $('wkOpen').hidden=true;
-  $('wkClosed').innerHTML=`<h1>La tua settimana</h1><div class="card"><p class="q">${S.start?'La settimana 1 si apre lunedì '+klabel(S.start):'Le settimane si aprono dopo i primi 3 passi'}</p><p class="hint">${S.start?'Quel giorno scrivi il tuo primo action plan.':'Prima di partire, il cosa e il perché: li trovi nel percorso.'}</p><button class="btn small" data-goto="percorso">Vai al percorso</button></div>`;
+  $('wkClosed').innerHTML=`<h1>La tua settimana</h1><div class="card"><p class="q">${S.start?'La settimana 1 si apre lunedì '+klabel(S.start):'Le settimane si aprono dalla data di partenza'}</p><p class="hint">${S.start?'Quel giorno trovi le prime azioni da mettere in agenda.':'La scegli nel passo 0, prima di partire.'}</p><button class="btn small" data-goto="percorso">Vai al percorso</button></div>`;
   return}
  $('wkClosed').innerHTML='';$('wkOpen').hidden=false;
  clampWk();
@@ -557,6 +618,8 @@ function drawWeek(){
  $('goalsWeek').innerHTML=S.goals.map((g,i)=>`<div class="card goal"><h3>${esc(g.n)||'Numero '+(i+1)}<span>${g.a!==''?'traguardo '+esc(g.a)+' '+esc(g.u):''}</span></h3>
  <div class="row2"><div><label for="ini${i}">Inizio settimana (${esc(g.u)})</label><input id="ini${i}" inputmode="decimal" data-g="${i}" data-p="0" value="${esc(w.g[i]?.[0]??'')}"></div>
  <div><label for="fin${i}">Fine settimana (${esc(g.u)})</label><input id="fin${i}" inputmode="decimal" data-g="${i}" data-p="1" value="${esc(w.g[i]?.[1]??'')}"></div></div></div>`).join('');
+ $('wkFocus').innerHTML=n<=2?`<div class="rotta"><p class="lbl">Il lavoro di questa settimana</p><p style="margin:0 0 10px;font:700 20px/1.2 Outfit">${n===1?'Il cosa: i tuoi 3 numeri, chiari e con una data':'Il perché: le tue 3 ragioni più forti'}</p><button class="btn small" style="background:#F2ECE3;color:#33251D;margin:0" data-step="${n}">Apri ›</button></div>`:`<p class="hint" style="margin:4px 0 0">${esc(WEEK_NOTE[n]||'')}</p>`;
+ $('premio').value=(S.deb[wk]||{}).premio||'';
  const ck=n===6?'c6':n===12?'c12':'';
  $('cpWeek').innerHTML=ck?`<h2>I tuoi 5 voti di ${n===6?'metà':'fine'} percorso</h2><p class="hint">Gli stessi dell'inizio: guarda quanto sei cambiata in Progressi.</p>${votiHTML(ck)}`:'';
  const d=S.deb[wk]||{};
@@ -564,6 +627,8 @@ function drawWeek(){
  drawPlan();
 }
 $('wkClosed').addEventListener('click',e=>{const g=e.target.closest('[data-goto]');if(g)show(g.dataset.goto)});
+$('wkFocus').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(b){show('percorso');openStep(+b.dataset.step)}});
+$('premio').addEventListener('input',e=>{S.deb[wk]=Object.assign({},S.deb[wk],{premio:e.target.value});save()});
 $('goalsWeek').addEventListener('input',e=>{
  const t=e.target;if(!t.dataset.g)return;
  const w=JSON.parse(JSON.stringify(weekData(wk)));w.g[+t.dataset.g][+t.dataset.p]=t.value.trim();S.weeks[wk]=w;save();
@@ -581,6 +646,7 @@ $('send').addEventListener('click',()=>{
  let t='RESTART - settimana '+n+' di 12 (dal '+klabel(wk)+')\n\nI miei numeri:\n';
  S.goals.forEach((g,i)=>{const a=w.g[i]?.[0]||'–',b=w.g[i]?.[1]||'–';t+='• '+(g.n||'Numero '+(i+1))+': inizio '+a+' → fine '+b+' '+g.u+(g.a!==''?' (traguardo '+g.a+' '+g.u+')':'')+'\n'});
  if(st.tot)t+='\nAzioni fatte: '+st.fatte+' su '+st.tot+'\n';
+ if((d.premio||'').trim())t+='\nIl mio premio: '+d.premio.trim()+'\n';
  DEB.forEach(([k,q])=>{if((d[k]||'').trim())t+='\n'+q+'\n'+d[k].trim()+'\n'});
  const ck=n===6?'c6':n===12?'c12':'';
  if(ck&&S.cp[ck])t+='\nI miei 5 voti:\n'+VOTI.map((q,i)=>'• '+q[0]+': '+(S.cp[ck][i]??'–')).join('\n');
@@ -664,13 +730,13 @@ $('demo').addEventListener('click',()=>{
  D.why={r:['Più energia per me e per le mie cose','Mi sveglio carica e mi piaccio allo specchio','Per mia figlia e per i miei nipoti','Perché adesso ho tempo per me','Continuerei a sentirmi spenta'],top:['Svegliarmi carica e piacermi allo specchio','Esserci, in forma, per i miei nipoti','Smettere di sentirmi spenta']};
  D.cp={c0:[5,4,5,5,4],c6:[8,7,8,8,7]};
  const g=[88,87.2,86.5,86.1,85.2,84.6,84.1],kg=[71,70.5,70.1,69.8,69.3,69,68.6],mg=[33,32.8,32.5,32.4,32,31.8,31.5];
- const base=[{id:'d1',t:"2 bicchieri d'acqua a digiuno al risveglio",p:'Idratazione',f:0},{id:'d2',t:'Prima Colazione da Regina',p:'Alimentazione',f:0},{id:'d3',t:'Merenda Stabilizzante',p:'Alimentazione',f:1},{id:'d4',t:'Luci basse e niente schermi dopo cena',p:'Sonno e luce',f:2}];
+ S=D;
  for(let j=0;j<=6;j++){const k=addD(st,7*j);
   if(j<6)D.weeks[k]={g:[[g[j],g[j+1]].map(String),[kg[j],kg[j+1]].map(String),[mg[j],mg[j+1]].map(String)]};
   else D.weeks[k]={g:[[String(g[j]),''],[String(kg[j]),''],[String(mg[j]),'']]};
-  D.plans[k]=base.slice(0,2+Math.min(2,j));
-  weekDays(k).slice(0,6).forEach((d,n)=>{if(d<today)D.done[d]=D.plans[k].filter((a,z)=>(n+z+j)%4!==0||j>3).map(a=>a.id)});
-  if(j<6)D.deb[k]={ok:'La colazione con le proteine: niente fame a metà mattina.',cambio:'Preparo la merenda la sera prima.',vitt:'Girovita giù di un altro centimetro!'}}
+  const pl=planFor(k);D.plans[k]=pl.map(a=>({...a}));
+  weekDays(k).slice(0,6).forEach((d,n)=>{if(d<today)D.done[d]=pl.filter((a,z)=>(n+z+j)%4!==0||j>3).map(a=>a.id)});
+  if(j<6)D.deb[k]={premio:'Un massaggio',ok:'La colazione con le proteine: niente fame a metà mattina.',cambio:'Preparo la merenda la sera prima.',vitt:'Girovita giù di un altro centimetro!'}}
  S=D;wk=thisWk;save();all();show('percorso');
 });
 $('reset').addEventListener('click',()=>{if(!confirmTwice('reset'))return;S=fresh();wk=thisWk;save();all();show('percorso')});
@@ -699,6 +765,7 @@ all();
  addEventListener('appinstalled',()=>{$('inst').hidden=true});
  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
+
 
 if(!mem)$('hello').textContent='Attenzione: questo browser non salva i dati. Apri il link in Safari o Chrome.';
 }
