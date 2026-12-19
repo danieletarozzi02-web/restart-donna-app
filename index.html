@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Restart Donna</title>
+<meta name="claude:search" content="Web app per il telefono in cui una donna segna ogni giorno cinque voti da 1 a 10 su energia, sonno, umore, autostima e come sta nel suo corpo, e ogni settimana i numeri dei suoi tre obiettivi. Mostra i progressi con barre prima e dopo e un grafico della tendenza. Toni caldi bone, cocoa ed eucalipto; simile a un diario di benessere o a un tracker di abitudini.">
+<meta name="theme-color" content="#F2ECE3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Restart">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F2ECE3,#2A1F18);--card:light-dark(#FBF8F3,#33251D);--line:light-dark(#E6DBCD,#4A3A2F);
+--ink:light-dark(#33251D,#F2ECE3);--soft:light-dark(#7A5C49,#CDB9A8);
+--eu:light-dark(#6E8878,#A5BFAD);--eut:light-dark(#4E6357,#A5BFAD);--mo:light-dark(#A47864,#C49A84);--mot:light-dark(#8A5F4C,#D7B19C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:30px}h2{font-size:24px;margin:28px 0 6px}h3{font-size:19px;font-weight:700}
+main{max-width:560px;margin:0 auto;padding:0 18px}
+header{max-width:560px;margin:0 auto;padding:22px 18px 6px;display:flex;align-items:center;gap:12px}
+header svg{flex:none}
+.brand{font:500 13px "DM Sans";color:var(--soft);letter-spacing:.02em}
+.lead{color:var(--soft);margin:6px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}
+.q{margin:0 0 10px;font-weight:700}
+.q small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.scale{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.scale button{height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:700 16px "DM Sans";cursor:pointer;padding:0}
+.scale button.on{background:var(--eu);border-color:var(--eu);color:#FBF8F3}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:4px}
+button,input,select{font:inherit}
+.btn{display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);font:700 17px Outfit;cursor:pointer;margin:14px 0}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.small{min-height:44px;font-size:15px;margin:8px 0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--mo);outline-offset:2px}
+.done{display:none;text-align:center;color:var(--eut);font-weight:700;margin:6px 0}
+.done.show{display:block}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;max-width:186px;min-height:64px;border:0;background:none;color:var(--soft);font:700 15px Outfit;cursor:pointer;border-top:3px solid transparent}
+nav button.on{color:var(--ink);border-top-color:var(--eu)}
+section{display:none}section.on{display:block}
+label{display:block;font-size:14px;color:var(--soft);margin:10px 0 4px}
+input,select{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.goal h3{display:flex;justify-content:space-between;gap:8px}
+.goal h3 span{font:500 14px "DM Sans";color:var(--soft)}
+.track{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:10px 0 4px}
+.track i{display:block;height:100%;background:var(--eu);border-radius:7px}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
+.pair{margin:12px 0}
+.pair p{margin:0 0 4px;font-weight:700;display:flex;justify-content:space-between}
+.pair p span{font-weight:400;color:var(--soft);font-size:14px}
+.bar{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft);margin:3px 0}
+.bar b{display:block;height:12px;border-radius:6px;background:var(--line)}
+.bar b.now{background:var(--eu)}
+.bar em{font-style:normal;width:46px;flex:none}
+.up{color:var(--eut);font-weight:700}
+.hint{font-size:14px;color:var(--soft)}
+.big{font:800 44px/1 Outfit;color:var(--eut)}
+svg.trend{width:100%;height:150px;display:block}
+.week{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+.week button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+.sample{font-size:13px;color:var(--mot);margin:4px 0 0}
+details summary{cursor:pointer;color:var(--soft);font-size:15px;min-height:44px;display:flex;align-items:center}
+@media(prefers-reduced-motion:no-preference){.track i,.bar b{transition:width .4s}}
+nav button{font-size:15px;max-width:186px;padding:0 2px}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:22px;border:0;margin:4px 6px 4px 0;font:500 15px "DM Sans";cursor:pointer;text-align:left}
+.tag{display:inline-block;font:700 12px "DM Sans";padding:2px 9px;border-radius:10px;margin:2px 4px 2px 0}
+.phase{margin:14px 0 4px;font:700 16px Outfit;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.phase span{font:400 13px "DM Sans";color:var(--soft)}
+.act{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 0;border-top:1px solid var(--line)}
+.act:first-of-type{border-top:0}
+.act p{margin:0;flex:1;line-height:1.3}
+.act .x{width:44px;height:44px;border:0;background:none;color:var(--soft);font-size:22px;cursor:pointer;flex:none}
+.tick{width:44px;height:44px;flex:none;border-radius:50%;border:2px solid var(--eu);background:transparent;cursor:pointer;color:#FBF8F3;font:700 22px "DM Sans";padding:0}
+.tick.on{background:var(--eu)}
+.act.ok p{color:var(--soft);text-decoration:line-through}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 12px}
+.seg button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font:700 13px "DM Sans";cursor:pointer;padding:0 2px}
+.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.picker{display:none}.picker.show{display:block}
+.pil h3{margin:14px 0 2px;font-size:16px}
+.addrow{display:flex;gap:8px;margin-top:8px}.addrow input{flex:1}.addrow button{flex:none;width:auto;padding:0 16px;margin:0}
+.count{font:800 34px/1 Outfit;color:var(--eut)}
+.pcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-radius:18px;padding:18px;margin:10px 0;cursor:pointer;font:inherit}
+.pcard b{font:800 20px/1.1 Outfit;display:block}
+.pcard small{display:block;font-size:14px;opacity:.85;margin-top:3px}
+.pcard i{font-style:normal;margin-left:auto;font-size:22px}
+.reader h2{margin-top:26px}
+.reader h4{font:700 17px Outfit;margin:18px 0 6px}
+.reader ul,.reader ol{padding-left:22px;margin:6px 0}
+.reader li{margin:6px 0}
+.reader p{margin:8px 0}
+.fasi li b{display:block;font:700 15px "DM Sans";color:var(--mot)}
+.back{background:var(--card);border:1px solid var(--line);border-radius:22px;color:var(--ink);font:700 16px "DM Sans";min-height:44px;padding:0 16px;cursor:pointer;margin:4px 0 8px}
+.band{border-radius:18px;padding:20px 18px;margin:8px 0 14px}
+.band h1{font-size:28px}
+.band p{margin:6px 0 0}
+.piatto{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:10px 0}
+.piatto ul{list-style:none;padding:0;margin:0}.piatto li{display:flex;align-items:center;gap:8px;margin:6px 0}
+.piatto li i{width:16px;height:16px;border-radius:4px;flex:none}
+.now{display:flex;align-items:center;gap:14px}.now>div{flex:1}
+.now .q{margin:0 0 2px}.now p{margin:4px 0 0;font-size:15px}
+.pcard svg{flex:none}
+.band{display:flex;align-items:center;gap:12px}.band>div{flex:1}
+.pil h3{display:flex;align-items:center;gap:8px}
+.ringrow{display:flex;align-items:center;gap:14px}
+.foot{font-size:12px;color:var(--soft);text-align:center;margin:26px 0 8px}
+</style>
+</head>
+<body>
+<header>
+<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="4" y="4" width="7" height="26" rx="3.5" fill="#33251D"/><path d="M15 6.5 L31 17 L15 27.5 Z" fill="#6E8878"/></svg>
+<div><div class="brand">RESTART DONNA PROJECT</div><div class="hint" id="hello">La tua rotta verso salute, forza e bellezza</div></div>
+</header>
+
+<main>
+<section id="oggi" class="on">
+<h1 id="todayTitle">Come stai oggi?</h1>
+<p class="lead">Spunta le azioni fatte e dai i tuoi 5 voti. Meno di un minuto.</p>
+<div class="card now" id="nowCard"></div>
+<div class="card" id="todayActs"></div>
+<h2>I tuoi 5 voti</h2>
+<div id="voti"></div>
+<p class="done" id="saved">Fatto. Ci vediamo domani.</p>
+</section>
+
+<section id="settimana">
+<h1>La tua settimana</h1>
+<div class="week"><button id="prevW" aria-label="Settimana prima">‹</button><b id="weekLbl"></b><button id="nextW" aria-label="Settimana dopo">›</button></div>
+<h2>Il mio action plan</h2>
+<p class="hint">Le azioni che fai da lunedì a sabato, nella fase della giornata in cui le fai. La domenica è giorno libero. Al massimo due abitudini nuove a settimana.</p>
+<div class="card" id="plan"></div>
+<button class="btn alt" id="openPick">+ Aggiungi un'azione</button>
+<div class="card picker" id="picker">
+<p class="q">In che momento la fai?</p>
+<div class="seg" id="segFase"></div>
+<p class="q">Scegli l'azione</p>
+<div id="legenda"></div>
+<label for="altro">Altro: scrivila tu</label>
+<div class="addrow"><input id="altro" placeholder="es. Pilates con un'amica"><button class="btn small" id="addAltro">Aggiungi</button></div>
+<button class="btn small alt" id="closePick">Fatto</button>
+</div>
+<h2>I miei numeri</h2>
+<div id="goalsWeek"></div>
+<button class="btn" id="send">Manda la settimana su WhatsApp</button>
+<p class="hint">Si apre WhatsApp con il riepilogo già scritto: scegli tu a chi mandarlo (Dani, Valentina o il gruppo).</p>
+<details class="card"><summary>I miei 3 obiettivi</summary><div id="goalsEdit"></div><button class="btn small" id="saveGoals">Salva gli obiettivi</button></details>
+</section>
+
+<section id="progressi">
+<h1>I tuoi progressi</h1>
+<p class="lead" id="progLead"></p>
+<div id="goalsProg"></div>
+<h2>Le tue azioni</h2>
+<p class="hint">Azioni fatte su quelle in programma, settimana per settimana.</p>
+<div class="card" id="actProg"></div>
+<h2>Come ti senti: prima e ora</h2>
+<p class="hint">Media della prima settimana segnata e degli ultimi 7 giorni.</p>
+<div class="card" id="prima"></div>
+<h2>La tua tendenza</h2>
+<p class="hint">Media dei 5 voti, giorno per giorno.</p>
+<div class="card"><svg class="trend" id="trend" role="img" aria-label="Andamento della media dei voti"></svg></div>
+<details class="card"><summary>Altro</summary>
+<p class="hint">I tuoi dati restano solo su questo telefono. Nessuno li vede, finché non sei tu a mandarli.</p>
+<p class="hint">Per averla sulla schermata del telefono: su iPhone tocca Condividi e poi "Aggiungi alla schermata Home"; su Android tocca i tre puntini e poi "Aggiungi a schermata Home".</p>
+<button class="btn small alt" id="demo">Guarda con dati di esempio</button>
+<button class="btn small alt" id="reset">Cancella tutti i miei dati</button>
+<p class="done" id="resetAsk">Tocca di nuovo per confermare: si cancella tutto.</p>
+</details>
+</section>
+
+<section id="fondamentali"><div id="fondHome"><div id="sunHero"></div><div id="pcards"></div><button id="openGuida" hidden></button></div><div id="fondView" hidden></div></section>
+</main>
+
+<nav>
+<button data-s="oggi" class="on">Oggi</button>
+<button data-s="settimana">Settimana</button>
+<button data-s="progressi">Progressi</button>
+</nav>
+<script>
+/* Contenuti Restart: legenda action plan, 6 schede dei pilastri, guida completa.
+   Testi presi da "La giornata ideale Restart" (© Daniele Tarozzi). */
+const FASI_AP=[['Mattino','dal sorgere del sole al pranzo'],['Pomeriggio','dal pranzo al tramonto'],['Sera','dal tramonto a letto'],['Notte','il sonno']];
+const LEGENDA=[
+ ['Idratazione',["2 bicchieri d'acqua a digiuno al risveglio","Finire la mia bottiglia d'acqua da 1,5 lt","Un bicchiere prima di ogni pasto","0,75 lt post Brucia Grassi","0,5 lt post Crea Muscoli"]],
+ ['Alimentazione',["Prima Colazione da Regina","Pranzo Metabolico","Merenda Stabilizzante","Cena Light","Cena Detox","Pasto Libero","Spuntino Post Crea Muscoli"]],
+ ['Movimento',["Metabolic Boost del Mattino","Sessione Brucia Grassi","Sessione Crea Muscoli","Sessione Stretch & Mobility","Giornata Ascensore Zero","Giornata 8k Passi"]],
+ ['Gestione dello stress',["5 minuti di respirazione lenta","Una pausa vera senza telefono","Tempo all'aria aperta","Tre righe sul taccuino a fine giornata"]],
+ ['Sonno e luce',["Luce naturale entro un'ora dal risveglio","Stessi orari di sonno e sveglia","Luci basse e niente schermi dopo cena","Camera buia e fresca"]],
+ ['Socialità e scopo',["Una telefonata o un caffè con un'amica","Un'ora solo per me","Call e chat del gruppo Restart","Una cosa che per me ha senso"]]];
+/* colori dei pilastri (brand, approvati 05/11) */
+const COL={'Alimentazione':['#A47864','#FBF8F3'],'Idratazione':['#A5BFAD','#33251D'],'Movimento':['#7A5C49','#FBF8F3'],'Sonno e luce':['#E6DBCD','#33251D'],'Gestione dello stress':['#4E6357','#FBF8F3'],'Socialità e scopo':['#33251D','#F2ECE3']};
+const FASI_SOLE=['Alba · Carica','Mattino · Accelera','Pomeriggio · Scala','Tramonto · Scarica','Sera · Prepara','Notte · Ripara'];
+
+const SCHEDE=[];
+/* --- Grafiche: icone dei pilastri, cerchio del sole, piatto Restart, anello --- */
+const ICONS={
+ 'Idratazione':'<path d="M24 6C24 6 11 21 11 30a13 13 0 0 0 26 0C37 21 24 6 24 6Z"/><path d="M18 31a6 6 0 0 0 6 6"/>',
+ 'Alimentazione':'<circle cx="24" cy="24" r="16"/><path d="M24 8v32M24 24h16"/><circle cx="24" cy="24" r="21" opacity=".45"/>',
+ 'Sonno e luce':'<path d="M30 9a15 15 0 1 0 9 22A12 12 0 0 1 30 9Z"/><path d="M36 8v5M33.5 10.5h5"/>',
+ 'Movimento':'<path d="M8 19v10M13 15v18M35 15v18M40 19v10M13 24h22"/>',
+ 'Gestione dello stress':'<path d="M7 17c4-4 8-4 12 0s8 4 12 0 8-4 10-2"/><path d="M7 25c4-4 8-4 12 0s8 4 12 0 8-4 10-2"/><path d="M7 33c4-4 8-4 12 0s8 4 12 0 8-4 10-2"/>',
+ 'Socialità e scopo':'<circle cx="17" cy="16" r="5.5"/><circle cx="31" cy="16" r="5.5"/><path d="M7 38c0-7 4.5-11 10-11s10 4 10 11M21 38c0-7 4.5-11 10-11s10 4 10 11"/>'};
+const icon=(p,s=40)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[p]||''}</svg>`;
+
+/* sole: alba, tramonto e mezzogiorno solare per il centro Italia (circa) */
+function sunTimes(d){
+ const lat=43.4*Math.PI/180,lon=13.6,doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);
+ const g=2*Math.PI/365*(doy-1);
+ const eot=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+ const dec=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g);
+ const ha=Math.acos(Math.cos(90.833*Math.PI/180)/(Math.cos(lat)*Math.cos(dec))-Math.tan(lat)*Math.tan(dec))*180/Math.PI;
+ const tz=-d.getTimezoneOffset();
+ const noon=720-4*lon-eot+tz;
+ return{alba:noon-4*ha,noon,tramonto:noon+4*ha};
+}
+const hm=m=>{m=Math.round(m);return Math.floor(m/60)+":"+String(m%60).padStart(2,"0")};
+const FASI_TIP=['Luce, mezzo litro d\u2019acqua, metabolic boost, colazione da regina.','La fase del focus: le cose che contano. Metà della tua acqua entro pranzo.','10 minuti fuori, il minuto di respiro, la merenda stabilizzante.','Camminata antistress di 20 minuti, telefono spento. Un bicchiere al rientro.','Luci basse, caldo e olio, cena light o detox. A letto la meditazione.','Buio vero, 7-8 ore. Il corpo ripara.'];
+function phaseNow(d=new Date()){
+ const t=sunTimes(d),m=d.getHours()*60+d.getMinutes();
+ const lim=[t.alba,t.alba+150,t.noon+45,t.tramonto-60,t.tramonto+30,22.5*60];
+ let i=5;for(let k=0;k<5;k++)if(m>=lim[k]&&m<lim[k+1])i=k;
+ if(m>=lim[5]||m<t.alba)i=5;
+ return{i,t};
+}
+const FCOL=['#E6DBCD','#A5BFAD','#A47864','#7A5C49','#4E6357','#33251D'];
+const FNOMI=[['Alba','Carica'],['Mattino','Accelera'],['Pomeriggio','Scala'],['Tramonto','Scarica'],['Sera','Prepara'],['Notte','Ripara']];
+/* cerchio delle 6 fasi: alba a sinistra, sole in alto, tramonto a destra, luna in basso */
+function sunCircle(active=-1,labels=true){
+ const W=labels?400:200,H=labels?300:200,cx=W/2,cy=H/2,r=labels?92:72,sw=labels?26:22;
+ const ang=[38,52,52,28,48,142];let a=180;
+ const P=(deg,rad)=>[cx+rad*Math.cos(deg*Math.PI/180),cy+rad*Math.sin(deg*Math.PI/180)];
+ let out='';
+ ang.forEach((d,i)=>{const a0=a,a1=a+d;a=a1;
+  const[x0,y0]=P(a0+1,r),[x1,y1]=P(a1-1,r),big=d>180?1:0;
+  out+=`<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 ${big} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" stroke="${FCOL[i]}" stroke-width="${i===active?sw+10:sw}" fill="none" opacity="${active<0||i===active?1:.45}"/>`;
+  if(labels){const mid=(a0+a1)/2,[lx,ly]=P(mid,r+sw/2+16),c=Math.cos(mid*Math.PI/180);
+   const an=Math.abs(c)<.3?'middle':c>0?'start':'end';
+   out+=`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${an}" font-size="14" font-weight="700" fill="var(--ink)">${FNOMI[i][0]}</text><text x="${lx.toFixed(1)}" y="${(ly+16).toFixed(1)}" text-anchor="${an}" font-size="12" fill="var(--soft)">${FNOMI[i][1]}</text>`}
+ });
+ /* sole in alto, luna in basso */
+ const[sx,sy]=P(270,r-sw-14),[mx,my]=P(90,r-sw-14);
+ out+=`<g stroke="#A47864" stroke-width="2.5" stroke-linecap="round"><circle cx="${sx}" cy="${sy}" r="8" fill="#A47864"/>${[0,45,90,135,180,225,270,315].map(t=>{const[a1,b1]=[sx+12*Math.cos(t*Math.PI/180),sy+12*Math.sin(t*Math.PI/180)],[a2,b2]=[sx+16*Math.cos(t*Math.PI/180),sy+16*Math.sin(t*Math.PI/180)];return`<line x1="${a1.toFixed(1)}" y1="${b1.toFixed(1)}" x2="${a2.toFixed(1)}" y2="${b2.toFixed(1)}"/>`}).join('')}</g>`;
+ out+=`<path d="M${mx+4} ${my-9}a9 9 0 1 0 6 13a7 7 0 0 1-6-13Z" fill="var(--soft)"/>`;
+ if(labels)out+=`<text x="${cx}" y="${cy-2}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--soft)">LA TUA</text><text x="${cx}" y="${cy+13}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--soft)">ENERGIA</text>`;
+ return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${labels?440:120}px;display:block;margin:0 auto" role="img" aria-label="Il cerchio delle sei fasi della giornata">${out}</svg>`;
+}
+/* il piatto Restart: metà fibre, poi tre parti uguali */
+function piatto(){
+ const cx=110,cy=110,r=86,parts=[[180,'#A5BFAD','Fibre','metà piatto'],[60,'#A47864','Proteine','magre'],[60,'#E6DBCD','Carboidrati','basso IG'],[60,'#7A5C49','Grassi','buoni']];
+ let a=-90,svg='',leg='';
+ parts.forEach(([d,c,n,s])=>{const a0=a,a1=a+d;a=a1;const p=t=>[cx+r*Math.cos(t*Math.PI/180),cy+r*Math.sin(t*Math.PI/180)];const[x0,y0]=p(a0),[x1,y1]=p(a1);
+  svg+=`<path d="M${cx} ${cy}L${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 ${d>180?1:0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="${c}" stroke="var(--card)" stroke-width="3"/>`;
+  leg+=`<li><i style="background:${c}"></i><b>${n}</b> ${s}</li>`});
+ return `<div class="piatto"><svg viewBox="0 0 220 220" width="180" height="180" role="img" aria-label="Il piatto Restart"><circle cx="${cx}" cy="${cy}" r="${r+12}" fill="none" stroke="var(--line)" stroke-width="6"/>${svg}</svg><ul>${leg}</ul></div>`;
+}
+/* anello di avanzamento */
+function ring(p,size=64){const r=size/2-6,c=2*Math.PI*r;return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--line)" stroke-width="8"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--eu)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(c*p).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${size/2} ${size/2})"/></svg>`}
+
+/* La guida completa, capitolo per capitolo (i pilastri rimandano alle schede) */
+const GUIDA=[];
+{
+const KEY='restart-app-v1';
+const VOTI=[
+ ['Livello di energia','Quanta energia hai oggi?','spenta','piena'],
+ ['Qualità del sonno','Come hai dormito stanotte?','male','benissimo'],
+ ['Positività dell\u2019umore','Com\u2019è il tuo umore?','giù','positivo'],
+ ['Autostima','Quanto ti senti forte, padrona di te?','poco','tanto'],
+ ['Come sto nel mio corpo','Come ti senti nel tuo corpo?','a disagio','bene']];
+const GOALS_DEF=[{n:'Girovita',u:'cm',da:'',a:''},{n:'Peso',u:'kg',da:'',a:''},{n:'Massa grassa',u:'%',da:'',a:''}];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const monday=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isNaN(n)?null:n};
+const fmt=n=>n==null?'–':(Math.round(n*10)/10).toLocaleString('it-IT');
+const MESI=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'];
+const GIORNI=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','sabato'];
+const dlabel=d=>d.getDate()+' '+MESI[d.getMonth()];
+const uid=()=>Math.random().toString(36).slice(2,9);
+const tag=p=>{const c=COL[p]||['#E6DBCD','#33251D'];return `<span class="tag" style="background:${c[0]};color:${c[1]}">${esc(p)}</span>`};
+
+const fresh=()=>({goals:GOALS_DEF.map(g=>({...g})),weeks:{},days:{},plans:{},done:{},demo:false});
+let S=fresh();
+let mem=true;
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){mem=false}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const today=dkey(new Date());
+const thisWk=dkey(monday(new Date()));
+let wk=thisWk;
+
+/* --- action plan --- */
+function planFor(k){
+ if(S.plans[k])return S.plans[k];
+ const prev=Object.keys(S.plans).filter(x=>x<k&&S.plans[x].length).sort().pop();
+ return prev?S.plans[prev]:[];
+}
+function ensurePlan(k){if(!S.plans[k])S.plans[k]=planFor(k).map(a=>({...a}));return S.plans[k]}
+
+/* --- Oggi --- */
+function drawNow(){
+ const{i,t}=phaseNow();
+ $('nowCard').innerHTML=sunCircle(i,false)+`<div><p class="q">Ora sei in: ${FNOMI[i][0]} · ${FNOMI[i][1]}</p><p class="hint" style="margin:0">Alba ${hm(t.alba)} · tramonto ${hm(t.tramonto)}</p><p>${FASI_TIP[i]}</p></div>`;
+}
+function drawToday(){
+ drawNow();
+ const t=new Date();
+ $('todayTitle').textContent='Come stai oggi, '+GIORNI[t.getDay()]+' '+dlabel(t)+'?';
+ const plan=planFor(thisWk),done=S.done[today]||[];
+ if(t.getDay()===0){$('todayActs').innerHTML='<p class="q">Domenica è giorno libero.</p><p class="hint" style="margin:0">Oggi niente azioni da spuntare. Se vuoi, scrivi i numeri di fine settimana e mandali su WhatsApp.</p>';return}
+ if(!plan.length){$('todayActs').innerHTML='<p class="q">Le tue azioni di oggi</p><p class="hint">Non hai ancora un action plan per questa settimana.</p><button class="btn small" id="goPlan">Scrivi il mio action plan</button>';$('goPlan').addEventListener('click',()=>show('settimana'));return}
+ const n=plan.filter(a=>done.includes(a.id)).length;
+ $('todayActs').innerHTML=`<div class="ringrow">${ring(n/plan.length)}<p class="q" style="margin:0">Le tue azioni di oggi<small>${n} fatte su ${plan.length}${n===plan.length?' · giornata piena!':''}</small></p></div>`+
+ FASI_AP.map((f,fi)=>{const as=plan.filter(a=>a.f===fi);if(!as.length)return '';
+  return `<div class="phase">${f[0]}<span>${f[1]}</span></div>`+as.map(a=>{const on=done.includes(a.id);
+  return `<div class="act ${on?'ok':''}"><button class="tick ${on?'on':''}" data-id="${a.id}" aria-pressed="${on}" aria-label="Fatta: ${esc(a.t)}">${on?'✓':''}</button><p>${esc(a.t)}<br>${tag(a.p)}</p></div>`}).join('')}).join('');
+}
+$('todayActs').addEventListener('click',e=>{
+ const b=e.target.closest('.tick');if(!b)return;
+ const d=(S.done[today]||[]).slice(),i=d.indexOf(b.dataset.id);
+ if(i<0)d.push(b.dataset.id);else d.splice(i,1);
+ S.done[today]=d;save();drawToday();
+});
+function drawVoti(){
+ const v=S.days[today]||[];
+ $('voti').innerHTML=VOTI.map((q,i)=>`<div class="card"><p class="q">${q[0]}<small>${q[1]}</small></p>
+ <div class="scale" role="group" aria-label="${q[0]}">${Array.from({length:10},(_,k)=>`<button data-i="${i}" data-v="${k+1}" class="${v[i]===k+1?'on':''}" aria-pressed="${v[i]===k+1}">${k+1}</button>`).join('')}</div>
+ <div class="ends"><span>1 = ${q[2]}</span><span>10 = ${q[3]}</span></div></div>`).join('');
+ $('saved').classList.toggle('show',v.filter(Boolean).length===5);
+}
+$('voti').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const i=+b.dataset.i,val=+b.dataset.v;
+ const v=(S.days[today]||[null,null,null,null,null]).slice();v[i]=val;S.days[today]=v;save();
+ b.parentNode.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
+ const full=v.filter(Boolean).length===5;$('saved').classList.toggle('show',full);
+ if(!full){const nx=$('voti').children[v.findIndex((x,j)=>j>i&&!x)];if(nx&&nx.getBoundingClientRect().top>innerHeight-180)nx.scrollIntoView({behavior:'smooth',block:'center'})}
+});
+
+/* --- Settimana: action plan --- */
+let fase=0;
+function drawPlan(){
+ const plan=planFor(wk);
+ $('plan').innerHTML=plan.length?FASI_AP.map((f,fi)=>{const as=plan.filter(a=>a.f===fi);
+  return `<div class="phase">${f[0]}<span>${f[1]}</span></div>`+(as.length?as.map(a=>`<div class="act"><p>${esc(a.t)}<br>${tag(a.p)}</p><button class="x" data-id="${a.id}" aria-label="Togli ${esc(a.t)}">×</button></div>`).join(''):'<p class="hint" style="margin:2px 0 6px">Nessuna azione</p>')}).join('')
+  :'<p class="hint" style="margin:0">Nessuna azione per questa settimana. Aggiungi la prima: un\u2019abitudine piccola che sei sicura di fare.</p>';
+}
+$('plan').addEventListener('click',e=>{const b=e.target.closest('.x');if(!b)return;const p=ensurePlan(wk);p.splice(p.findIndex(a=>a.id===b.dataset.id),1);save();drawPlan();drawToday()});
+$('segFase').innerHTML=FASI_AP.map((f,i)=>`<button data-f="${i}" class="${i===0?'on':''}">${f[0]}</button>`).join('');
+$('segFase').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fase=+b.dataset.f;$('segFase').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+$('legenda').innerHTML=LEGENDA.map(([p,as])=>{const c=COL[p];return `<div class="pil"><h3>${icon(p,24)}${p}</h3>${as.map(a=>`<button class="chip" data-p="${esc(p)}" data-t="${esc(a)}" style="background:${c[0]};color:${c[1]}">${esc(a)}</button>`).join('')}</div>`}).join('');
+function addAct(t,p){t=t.trim();if(!t)return;ensurePlan(wk).push({id:uid(),t,p,f:fase});save();drawPlan();drawToday()}
+$('legenda').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;addAct(b.dataset.t,b.dataset.p);b.textContent='✓ '+b.dataset.t;setTimeout(()=>b.textContent=b.dataset.t,1200)});
+$('addAltro').addEventListener('click',()=>{addAct($('altro').value,'Altro');$('altro').value=''});
+$('openPick').addEventListener('click',()=>{$('picker').classList.add('show');$('openPick').hidden=true;$('picker').scrollIntoView({behavior:'smooth',block:'start'})});
+$('closePick').addEventListener('click',()=>{$('picker').classList.remove('show');$('openPick').hidden=false;$('plan').scrollIntoView({behavior:'smooth',block:'center'})});
+
+/* --- Settimana: numeri --- */
+function weekData(k){return S.weeks[k]||{g:[['',''],['',''],['','']]}}
+function drawWeek(){
+ const m=parse(wk),e=new Date(m);e.setDate(e.getDate()+6);
+ $('weekLbl').textContent=(m.getMonth()===e.getMonth()?m.getDate():dlabel(m))+' – '+dlabel(e);
+ $('nextW').disabled=wk>=thisWk;
+ const w=weekData(wk);
+ $('goalsWeek').innerHTML=S.goals.map((g,i)=>`<div class="card goal"><h3>${esc(g.n)||'Obiettivo '+(i+1)}<span>${g.da!==''?'da '+esc(g.da)+' a '+esc(g.a)+' '+esc(g.u):''}</span></h3>
+ <div class="row2"><div><label for="ini${i}">Inizio settimana (${esc(g.u)})</label><input id="ini${i}" inputmode="decimal" data-g="${i}" data-p="0" value="${esc(w.g[i]?.[0]??'')}"></div>
+ <div><label for="fin${i}">Fine settimana (${esc(g.u)})</label><input id="fin${i}" inputmode="decimal" data-g="${i}" data-p="1" value="${esc(w.g[i]?.[1]??'')}"></div></div></div>`).join('');
+ drawPlan();
+}
+$('goalsWeek').addEventListener('input',e=>{
+ const t=e.target;if(!t.dataset.g)return;
+ const w=JSON.parse(JSON.stringify(weekData(wk)));w.g[+t.dataset.g][+t.dataset.p]=t.value.trim();S.weeks[wk]=w;save();
+});
+$('prevW').addEventListener('click',()=>{const m=parse(wk);m.setDate(m.getDate()-7);wk=dkey(m);drawWeek()});
+$('nextW').addEventListener('click',()=>{const m=parse(wk);m.setDate(m.getDate()+7);if(dkey(m)<=thisWk){wk=dkey(m);drawWeek()}});
+
+function drawGoalsEdit(){
+ $('goalsEdit').innerHTML=S.goals.map((g,i)=>`<div style="margin-top:14px"><h3>Obiettivo ${i+1}</h3>
+ <div class="row2"><div><label for="gn${i}">Cosa misuro</label><input id="gn${i}" data-k="n" data-i="${i}" value="${esc(g.n)}" placeholder="es. Girovita"></div>
+ <div><label for="gu${i}">Unità</label><input id="gu${i}" data-k="u" data-i="${i}" value="${esc(g.u)}" placeholder="cm, kg, %"></div>
+ <div><label for="gd${i}">Sono partita da</label><input id="gd${i}" data-k="da" data-i="${i}" inputmode="decimal" value="${esc(g.da)}"></div>
+ <div><label for="ga${i}">Voglio arrivare a</label><input id="ga${i}" data-k="a" data-i="${i}" inputmode="decimal" value="${esc(g.a)}"></div></div></div>`).join('');
+}
+$('saveGoals').addEventListener('click',()=>{
+ document.querySelectorAll('#goalsEdit input').forEach(x=>{S.goals[+x.dataset.i][x.dataset.k]=x.value.trim()});
+ save();drawWeek();drawProg();$('saveGoals').textContent='Salvati ✓';setTimeout(()=>$('saveGoals').textContent='Salva gli obiettivi',1800);
+});
+
+const weekDays=k=>{const m=parse(k),out=[];for(let i=0;i<7;i++){const d=new Date(m);d.setDate(d.getDate()+i);out.push(dkey(d))}return out};
+function avgDays(keys){return VOTI.map((_,i)=>{const vs=keys.map(k=>S.days[k]?.[i]).filter(Boolean);return vs.length?vs.reduce((a,b)=>a+b,0)/vs.length:null})}
+function last7(){const out=[];for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);out.push(dkey(d))}return out}
+function actStats(k){const plan=planFor(k),ids=plan.map(a=>a.id);const ds=weekDays(k).slice(0,6).filter(d=>d<=today);
+ const fatte=ds.reduce((s,d)=>s+(S.done[d]||[]).filter(x=>ids.includes(x)).length,0);return{fatte,prog:plan.length*ds.length,tot:plan.length*6}}
+
+$('send').addEventListener('click',()=>{
+ const m=parse(wk),w=weekData(wk),st=actStats(wk);
+ let t='RESTART - la mia settimana dal '+dlabel(m)+'\n\nI miei numeri:\n';
+ S.goals.forEach((g,i)=>{const a=w.g[i]?.[0]||'–',b=w.g[i]?.[1]||'–';t+='• '+(g.n||'Obiettivo '+(i+1))+': inizio '+a+' → fine '+b+' '+g.u+(g.a!==''?' (traguardo '+g.a+' '+g.u+')':'')+'\n'});
+ t+='\nAzioni fatte: '+st.fatte+' su '+st.tot+'\n';
+ const av=avgDays(weekDays(wk));
+ t+='\nCome sono stata (media 1-10):\n'+VOTI.map((q,i)=>'• '+q[0]+': '+fmt(av[i])).join('\n');
+ location.href='https://wa.me/?text='+encodeURIComponent(t);
+});
+
+/* --- Progressi --- */
+function latestFor(i){
+ for(const k of Object.keys(S.weeks).sort().reverse()){const g=S.weeks[k].g[i];const v=num(g?.[1])??num(g?.[0]);if(v!=null)return v}
+ return null;
+}
+function drawProg(){
+ const dk=Object.keys(S.days).filter(k=>S.days[k].some(Boolean)).sort();
+ $('progLead').textContent=dk.length?('Hai segnato '+dk.length+(dk.length===1?' giorno':' giorni')+(S.demo?' (dati di esempio).':'.')):'Segna i tuoi voti di oggi e i numeri della settimana: qui vedrai la tua strada.';
+ $('goalsProg').innerHTML=S.goals.map((g,i)=>{
+  const da=num(g.da),a=num(g.a),now=latestFor(i);
+  if(da==null||a==null)return `<div class="card goal"><h3>${esc(g.n)||'Obiettivo '+(i+1)}</h3><p class="hint">Scrivi da dove parti e dove vuoi arrivare in Settimana → I miei 3 obiettivi.</p></div>`;
+  const tot=a-da,fatto=now==null?0:(now-da),pct=tot?Math.max(0,Math.min(100,fatto/tot*100)):0;
+  return `<div class="card goal"><h3>${esc(g.n)}<span>${now==null?'':fmt(Math.abs(fatto))+' '+esc(g.u)+(Math.sign(fatto)===Math.sign(tot)&&fatto?' verso il traguardo':'')}</span></h3>
+  <div class="track"><i style="width:${pct}%"></i></div>
+  <div class="meta"><span>partita da ${fmt(da)}</span><span>ora ${fmt(now)}</span><span>traguardo ${fmt(a)}</span></div></div>`}).join('');
+ const wks=[];for(let i=5;i>=0;i--){const m=parse(thisWk);m.setDate(m.getDate()-7*i);const k=dkey(m);if(planFor(k).length)wks.push(k)}
+ const sw=actStats(thisWk),pw=sw.prog?sw.fatte/sw.prog:0;
+ $('actProg').innerHTML=wks.length?`<div class="ringrow" style="margin-bottom:10px">${ring(pw,80)}<p class="q" style="margin:0">Questa settimana<small>${sw.fatte} azioni fatte su ${sw.prog} in programma finora</small></p></div>`+wks.map(k=>{const s=actStats(k),p=s.prog?Math.round(s.fatte/s.prog*100):0;
+  return `<div class="bar"><em style="width:64px">${dlabel(parse(k))}</em><b class="now" style="width:${p*0.6}%"></b>${p}%</div>`}).join('')+'<p class="hint" style="margin:8px 0 0">Percentuale sulle azioni dei giorni già passati (la domenica non conta).</p>'
+  :'<p class="hint" style="margin:0">Quando scrivi il tuo action plan, qui vedi quante azioni porti a casa.</p>';
+ const p=avgDays(dk.slice(0,7)),n=avgDays(last7());
+ $('prima').innerHTML=dk.length<2?'<p class="hint">Dopo qualche giorno di voti qui vedi il tuo prima e ora.</p>':VOTI.map((q,i)=>{
+  const d=(n[i]!=null&&p[i]!=null)?n[i]-p[i]:null;
+  return `<div class="pair"><p>${q[0]}<span class="${d>0?'up':''}">${d==null?'':(d>0?'+':'')+fmt(d)}</span></p>
+  <div class="bar"><em>prima</em><b style="width:${(p[i]||0)*8}%"></b>${fmt(p[i])}</div>
+  <div class="bar"><em>ora</em><b class="now" style="width:${(n[i]||0)*8}%"></b>${fmt(n[i])}</div></div>`}).join('');
+ drawTrend();
+}
+const svg=$('trend');
+function drawTrend(){
+ const W=svg.clientWidth||320,H=150,pl=26,pr=8,pt=10,pb=22;
+ const dk=Object.keys(S.days).filter(k=>S.days[k].some(Boolean)).sort().slice(-42);
+ if(dk.length<2){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="14" fill="currentColor" opacity=".6">Il grafico appare dal secondo giorno</text>`;return}
+ const t0=parse(dk[0]).getTime(),t1=parse(dk[dk.length-1]).getTime(),span=Math.max(1,t1-t0);
+ const x=k=>pl+(parse(k).getTime()-t0)/span*(W-pl-pr),y=v=>pt+(10-v)/9*(H-pt-pb);
+ const pts=dk.map(k=>{const vs=S.days[k].filter(Boolean);return[x(k),y(vs.reduce((a,b)=>a+b,0)/vs.length)]});
+ const grid=[1,5,10].map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--soft)">${v}</text>`).join('');
+ const path='M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
+ const lbl=[dk[0],dk[dk.length-1]].map((k,j)=>`<text x="${j?W-pr:pl}" y="${H-4}" text-anchor="${j?'end':'start'}" font-size="12" fill="var(--soft)">${dlabel(parse(k))}</text>`).join('');
+ const lp=pts[pts.length-1];
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ svg.innerHTML=grid+`<path d="${path}" fill="none" stroke="var(--eu)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${lp[0]}" cy="${lp[1]}" r="5" fill="var(--eu)"/>`+lbl;
+}
+const ro=new ResizeObserver(drawTrend);ro.observe(svg);
+
+/* --- Fondamentali --- */
+const list=a=>'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
+const block=b=>(b.h?`<h4>${esc(b.h)}</h4>`:'')+(b.p?`<p>${esc(b.p)}</p>`:'')+(b.l?list(b.l):'');
+$('pcards').innerHTML=SCHEDE.map((s,i)=>{const c=COL[s.n];return `<button class="pcard" data-i="${i}" style="background:${c[0]};color:${c[1]}">${icon(s.n,44)}<span><b>${i+1} · ${esc(s.n)}</b><small>${esc(s.t)}</small></span><i>›</i></button>`}).join('');
+function openScheda(i){
+ const s=SCHEDE[i],c=COL[s.n];
+ $('fondView').innerHTML=`<button class="back" data-back>‹ I fondamentali</button>
+ <div class="band" style="background:${c[0]};color:${c[1]}"><div><div style="font:500 13px 'DM Sans';opacity:.85">Pilastro ${i+1} di 6</div><h1>${esc(s.n)}</h1><p>${esc(s.t)}</p></div>${icon(s.n,64)}</div>
+ <h2>1 · Perché in menopausa</h2><p>${esc(s.perche)}</p>
+ <h2>2 · La tua giornata con il sole</h2>${sunCircle(-1,true)}<ul class="fasi">${s.giornata.map((g,k)=>`<li><b>${FASI_SOLE[k]}</b>${esc(g)}</li>`).join('')}</ul>
+ <h2>3 · Le 4 regole chiave</h2>${s.n==='Alimentazione'?piatto():''}<ol>${s.regole.map(r=>`<li>${esc(r)}</li>`).join('')}</ol>
+ <h2>4 · Cosa muove</h2><p>${esc(s.muove)}</p>
+ <h2>5 · Come sai che funziona</h2>${list(s.funziona)}
+ <h2>6 · Da dove parti</h2><p>${esc(s.parti)}</p>
+ <h2>7 · Agisce anche su</h2><p>${s.su.map(p=>`<button class="chip" data-go="${SCHEDE.findIndex(x=>x.n===p)}" style="background:${COL[p][0]};color:${COL[p][1]}">${esc(p)} ›</button>`).join('')}</p>
+ ${s.extra?.length?`<details class="card" style="margin-top:20px"><summary>Per approfondire</summary>${s.extra.map(block).join('')}</details>`:''}
+ ${i<5?`<button class="btn alt" data-go="${i+1}">Pilastro ${i+2}: ${esc(SCHEDE[i+1].n)} ›</button>`:''}<button class="btn" data-back>‹ Torna ai fondamentali</button>`;
+ swap(true);
+}
+function openGuida(){
+ $('fondView').innerHTML=`<button class="back" data-back>‹ I fondamentali</button>
+ <h1>La giornata ideale Restart</h1><p class="lead">Allinea la tua energia al ciclo del sole. Sei pilastri, un solo sistema, ognuno nel momento giusto della giornata.</p>
+ <p class="hint">Daniele Tarozzi, il coach, traduce il quadro in azioni e ti accompagna ai risultati. Valentina Salvatori, il medico, fotografa, valuta e valida il quadro medico.</p>`+
+ GUIDA.map((c,i)=>`<h2>${i+1} · ${esc(c.h)}</h2>`+(c.h==='La giornata in sei fasi'?sunCircle(-1,true):'')+c.b.map(block).join('')+(c.schede?SCHEDE.map((s,k)=>`<button class="chip" data-go="${k}" style="background:${COL[s.n][0]};color:${COL[s.n][1]}">${k+1} · ${esc(s.n)} ›</button>`).join(''):'')).join('')+'<button class="btn" data-back>‹ Torna ai fondamentali</button>';
+ swap(true);
+}
+function swap(v){$('fondHome').hidden=v;$('fondView').hidden=!v;scrollTo(0,0)}
+$('pcards').addEventListener('click',e=>{const b=e.target.closest('.pcard');if(b)openScheda(+b.dataset.i)});
+$('openGuida').addEventListener('click',openGuida);
+$('sunHero').innerHTML=sunCircle(-1,true)+'<p class="hint" style="text-align:center;margin:4px 0 0">L\u2019alba carica, il mattino accelera, il pomeriggio scala, il tramonto scarica, la sera prepara, la notte ripara.</p>';
+$('fondView').addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-back]');if(!b)return;if(b.hasAttribute('data-back'))swap(false);else openScheda(+b.dataset.go)});
+
+/* demo & reset */
+let armed=null;
+function confirmTwice(id){if(armed===id){armed=null;$('resetAsk').classList.remove('show');return true}armed=id;$('resetAsk').classList.add('show');setTimeout(()=>{armed=null;$('resetAsk').classList.remove('show')},5000);return false}
+$('demo').addEventListener('click',()=>{
+ if(!S.demo&&(Object.keys(S.days).length||Object.keys(S.plans).length)&&!confirmTwice('demo'))return;
+ const days={},weeks={},plans={},done={};
+ for(let i=34;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dkey(d),p=(34-i)/34;
+  days[k]=[5,4,5,4,4].map((b,j)=>Math.max(1,Math.min(10,Math.round(b+p*(3+j%2)+(Math.sin(i*1.7+j)*1.2)))))}
+ const g=[[88,87.4],[87.4,86.9],[86.9,86.1],[86.1,85.6],[85.6,85]],kg=[[71,70.6],[70.6,70.3],[70.3,69.8],[69.8,69.6],[69.6,69.1]],mg=[[33,32.9],[32.9,32.6],[32.6,32.4],[32.4,32.4],[32.4,32.1]];
+ const base=[{id:'d1',t:"2 bicchieri d'acqua a digiuno al risveglio",p:'Idratazione',f:0},{id:'d2',t:'Prima Colazione da Regina',p:'Alimentazione',f:0},{id:'d3',t:'Merenda Stabilizzante',p:'Alimentazione',f:1},{id:'d4',t:'Luci basse e niente schermi dopo cena',p:'Sonno e luce',f:2}];
+ for(let i=4;i>=0;i--){const m=monday(new Date());m.setDate(m.getDate()-7*i);const j=4-i,k=dkey(m);
+  weeks[k]={g:[g[j].map(String),kg[j].map(String),mg[j].map(String)]};
+  plans[k]=base.slice(0,2+Math.min(2,j));
+  weekDays(k).slice(0,6).forEach((d,n)=>{if(d<today)done[d]=plans[k].filter((a,z)=>(n+z+j)%4!==0||j>2).map(a=>a.id)})}
+ S={goals:[{n:'Girovita',u:'cm',da:'88',a:'80'},{n:'Peso',u:'kg',da:'71',a:'66'},{n:'Massa grassa',u:'%',da:'33',a:'30'}],weeks,days,plans,done,demo:true};
+ save();all();
+});
+$('reset').addEventListener('click',()=>{if(!confirmTwice('reset'))return;S=fresh();save();all()});
+
+/* nav */
+function show(s){document.querySelectorAll('section').forEach(x=>x.classList.toggle('on',x.id===s));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));if(s==='progressi')drawProg();if(s==='fondamentali')swap(false);scrollTo(0,0)}
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.s)});
+function all(){drawToday();drawVoti();drawWeek();drawGoalsEdit();drawProg()}
+all();
+if(!mem)$('hello').textContent='Attenzione: questo browser non salva i dati. Apri il link in Safari o Chrome.';
+}
+</script>
+</body>
+</html>
