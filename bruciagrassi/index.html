@@ -35,12 +35,24 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .back,.link{border:0;background:none;color:var(--soft);font-weight:700;min-height:44px;padding:0}
 .link{text-decoration:underline;text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--mo);outline-offset:2px}
-.week{display:flex;align-items:center;gap:16px;background:var(--card);border-radius:18px;padding:16px;margin:12px 0}
-.week>div:last-child{flex:1}.week b{display:block;font:800 21px/1.15 Outfit,sans-serif;letter-spacing:-.01em}.week small{display:block;font-size:16px;line-height:1.3;color:var(--soft);margin-top:3px}
-.dots{display:flex;gap:6px;flex:none}.dots i{width:46px;height:46px;border-radius:50%;border:3px solid var(--eu);display:grid;place-items:center;font:800 18px/1 Outfit,sans-serif}
+.week{background:var(--card);border-radius:18px;padding:18px 16px;margin:12px 0;text-align:center}
+.week b{display:block;font:800 23px/1.15 Outfit,sans-serif;letter-spacing:-.01em}.week small{display:block;font-size:17px;line-height:1.35;color:var(--soft);margin-top:4px}
+.dots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:310px;margin:0 auto 14px}
+.dots>*{position:relative;aspect-ratio:1;width:100%;border-radius:50%;border:3px solid var(--eu);background:none;padding:0;display:grid;place-items:center;font:800 32px/1 Outfit,sans-serif;color:var(--soft)}
 .dots .on{background:#A5BFAD;border-color:#A5BFAD;color:#33251D}
-@media(max-width:350px){.week{gap:12px;padding:14px}.dots{gap:4px}.dots i{width:38px;height:38px;font-size:15px}}
-@media(prefers-reduced-motion:no-preference){.dots .new{animation:pop .7s .25s cubic-bezier(.3,1.7,.5,1) backwards}@keyframes pop{from{transform:scale(.2);opacity:0}}}
+.dots svg{width:46%;height:46%;margin-top:-16%}.dots path{fill:none;stroke:#33251D;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.dots em{position:absolute;bottom:17%;font:700 15px/1 Outfit,sans-serif}
+.dots .next{border-style:dashed;color:var(--ink)}
+.eff{border-radius:24px;padding:16px 16px 18px;text-align:center;color:#33251D}
+.eff.g{background:#A5BFAD}.eff.y{background:#E8BE68}.eff.r{background:#9A412A;color:#FBF8F3}
+.eff small{display:block;font-size:16px;font-weight:700;line-height:1.3}
+.ring{position:relative;width:min(200px,56vw);margin:8px auto}.ring svg{display:block;width:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke:currentColor;stroke-width:15}.ring circle:first-child{opacity:.18}.ring circle:last-child{stroke-linecap:round}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;font-weight:700;font-size:17px}.ring strong{font:800 70px/.95 Outfit,sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.eff h1{font-size:28px;margin:0}
+#party{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+@media(prefers-reduced-motion:no-preference){.dots .new{animation:pop .7s 1.7s cubic-bezier(.3,1.9,.5,1) backwards}.dots .new path{stroke-dasharray:40;animation:tick .45s 2.2s ease-out backwards}.new~*{animation:none}
+.week.go b{animation:up .5s 2.2s ease-out backwards}@keyframes pop{from{transform:scale(0)}}@keyframes tick{from{stroke-dashoffset:40}}@keyframes up{from{transform:translateY(12px);opacity:0}}}
 .ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .ex button{border:0;background:none;padding:0;font-size:15px;line-height:1.25;font-weight:500}
 .ex svg{display:block;width:100%;height:auto;border-radius:14px;margin-bottom:6px}
@@ -54,12 +66,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .opts input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--eu)}.opts label:has(:checked){outline:2.5px solid var(--eu)}
 .wait{text-align:center;padding:18px 0}.wait svg{width:64px;height:64px}
 @media(prefers-reduced-motion:no-preference){.wait svg{animation:s 2.4s linear infinite}@keyframes s{to{transform:rotate(1turn)}}}
-.verdict{border-radius:18px;padding:18px 20px;color:#33251D}
-.verdict.g{background:#A5BFAD}.verdict.y{background:#E8BE68}.verdict.r{background:#9A412A;color:#FBF8F3}
-.verdict small{display:block;font-size:16px;font-weight:700;line-height:1.3}
-.verdict strong{display:block;font:800 40px/1.05 Outfit,sans-serif;letter-spacing:-.03em;margin:4px 0 8px}
-.verdict p{margin:0;font-size:18px;line-height:1.35}
-.gauge{margin:58px 0 8px}
+.gauge{margin:62px 0 8px}
 .bar{position:relative;display:grid;grid-template-columns:25fr 15fr 30fr;gap:3px}
 .bar i{height:18px}.bar i:nth-child(1){background:#E0AE4A;border-radius:9px 0 0 9px}.bar i:nth-child(2){background:var(--eu)}.bar i:nth-child(3){background:#C0644A;border-radius:0 9px 9px 0}
 .bar u{position:absolute;top:-5px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--card);border:6px solid var(--ink)}
@@ -69,6 +76,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .faster{background:var(--card);border-radius:18px;padding:16px;margin:12px 0}.faster b{display:block;font:800 21px/1.15 Outfit,sans-serif;letter-spacing:-.01em}.faster p{margin:6px 0 0;line-height:1.4}
 .faster div{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin-top:10px;font-size:16px;font-weight:700}.faster div span:first-child{width:92px}.faster div i{display:block;height:20px;border-radius:6px;background:var(--mo)}.faster div:last-of-type i{background:var(--eu)}
 .card{display:block;width:100%;height:auto;border-radius:18px;margin:14px 0}
+.water{text-align:center;font-weight:700;margin:14px 0}
 .tips{list-style:none;margin:0;padding:0}
 .tips li{background:var(--card);border-radius:16px;padding:16px;margin:10px 0;font-size:18px;line-height:1.4}.tips b{display:block;font:700 18px/1.2 Outfit,sans-serif;margin-bottom:4px}
 </style>
@@ -85,7 +93,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 <p>La bruciagrassi è una camminata a passo svelto, ma non troppo: il cuore lavora e il corpo usa molti grassi come energia. Il passo giusto te lo dice il battito.</p>
 <label class="field"><span>Quanti anni hai?</span><input id="age" type="number" inputmode="numeric" min="30" max="90"></label>
 <div class="zone" id="zone" hidden><small>Il tuo battito giusto, in media</small><strong id="zoneT"></strong></div>
-<p>Appena finisci, apri il riepilogo della camminata sull'orologio o sul telefono e fotografalo. Devono vedersi i minuti e il battito medio. Se ci sono anche i chilometri, vedrai se con le settimane vai più veloce.</p>
+<p>Appena finisci, apri il riepilogo della camminata sull'orologio o sul telefono e fotografalo. Devono vedersi i minuti e il battito medio. Ti dico quanto è stata efficace.</p>
 <input type="file" id="cam" accept="image/*" capture="environment" hidden>
 <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
 <p id="msg" class="err" role="alert" hidden></p>
@@ -125,12 +133,16 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 </section>
 
 <section id="result" hidden>
-<div class="verdict" id="verdict"><small id="vS"></small><strong id="vT"></strong><p id="vP"></p></div>
-<div class="gauge"><div class="bar"><i></i><i></i><i></i><u id="mark"></u><b id="beat"></b></div><div class="lab"><span>Troppo piano</span><span>Giusto</span><span>Troppo forte</span></div></div>
-<div class="read"><span id="seen"></span><button class="link" id="fix">Correggi</button></div>
+<div class="eff" id="eff"><small id="vS"></small>
+<div class="ring" role="img" id="ringL"><svg viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="70"/><circle cx="80" cy="80" r="70" id="arc"/></svg><div aria-hidden="true"><strong id="num"></strong>efficacia su 100</div></div>
+<h1 id="vT"></h1></div>
 <div class="week" id="rweek"></div>
+<div class="gauge"><div class="bar"><i></i><i></i><i></i><u id="mark"></u><b id="beat"></b></div><div class="lab"><span>Troppo piano</span><span>Giusto</span><span>Troppo forte</span></div></div>
+<p id="vP"></p>
+<div class="read"><span id="seen"></span><button class="link" id="fix">Correggi</button></div>
 <div class="faster" id="faster" hidden></div>
 <ul class="tips" id="tips"></ul>
+<p class="water">E adesso mezzo litro d'acqua, a piccoli sorsi.</p>
 <button class="btn" id="share">Crea l'immagine per il gruppo</button>
 <div id="cardBox" hidden>
 <img class="card" id="card" alt="">
@@ -143,13 +155,14 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 <p class="small soft" id="note"></p>
 </section>
 </main>
+<canvas id="party" hidden aria-hidden="true"></canvas>
 <script src="lettore/leggi.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),VIEWS=['start','wait','form','result'];
 const H=(n,c,x)=>{const e=document.createElement(n);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 let view='start',age=null,log=[],ctl=null,cur=null,edit=null,loaded=false;
-const show=v=>{view=v;for(const x of VIEWS)$(x).hidden=x!==v;scrollTo(0,0)};
+const show=v=>{view=v;if(v!=='result')stopParty();for(const x of VIEWS)$(x).hidden=x!==v;scrollTo(0,0)};
 const msg=(id,t)=>{delete $(id).dataset.age;$(id).textContent=t||'';$(id).hidden=!t};
 
 /* REGOLE DEL METODO, dalla guida "La giornata ideale Restart".
@@ -158,34 +171,61 @@ const LOW=10,UP=5,MINUTES=40,WEEK=3;
 /* salvataggio solo nel telefono: ogni camminata è una scheda a sé */
 const KEY='bruciagrassi-restart:',store={doc:i=>({set:async d=>localStorage.setItem(KEY+i,JSON.stringify(d)),delete:async()=>localStorage.removeItem(KEY+i)})};
 const save=async(id,d)=>{try{await store.doc(id).set(d);return true}catch{return false}};
-async function keep(s){if(s.demo)return;log=log.filter(x=>x.id!==s.id).concat(s).sort((a,b)=>a.t-b.t);week();if(cur===s)result(s);const{id,...d}=s,ok=await save(id,d);if(cur===s)msg('saveMsg',ok||!loaded?'':'Questa camminata non è stata salvata: chiudendo la pagina si perde.')}
+async function keep(s,fresh){if(s.demo)return;log=log.filter(x=>x.id!==s.id).concat(s).sort((a,b)=>a.t-b.t);week();if(cur===s&&!fresh)result(s);const{id,...d}=s,ok=await save(id,d);if(cur===s)msg('saveMsg',ok||!loaded?'':'Questa camminata non è stata salvata: chiudendo la pagina si perde.')}
 
 const monday=t=>{const d=new Date(t);d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return+d};
 /* le camminate della stessa settimana di t; contano tutte, anche quelle col passo da aggiustare */
 const weekOf=t=>{const a=monday(t),e=new Date(a);e.setDate(e.getDate()+7);return log.filter(s=>s.t>=a&&s.t<+e)};
-function rings(box,list,now){const c=list.length,o=H('div','dots'),x=H('div'),left=WEEK-c;
- for(let i=0;i<WEEK;i++){const w=list[i];o.append(H('i',w?'on'+(w===now?' new':''):'',w?w.min+"'":''))}
- x.append(H('b','',c>=WEEK?'Settimana completa!':`${c} su ${WEEK}`),H('small','',c>WEEK?`${c} camminate: hai fatto più del traguardo.`:c===WEEK?'3 camminate su 3. Brava.':c?`Questa settimana te ne ${left===1?'manca 1':'mancano '+left}.`:'Le camminate di questa settimana.'));
- box.replaceChildren(o,x)}
+const CHECK='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 17l7 8L27 8"/></svg>',ORD=['Prima','Seconda','Terza'];
+/* settimane complete di fila, compresa quella di t se è già completa */
+function streak(t){let n=0,d=new Date(monday(t));for(;;){const c=weekOf(+d).length;if(c>=WEEK)n++;else if(+d!==monday(t))break;d.setDate(d.getDate()-7);if(n>200)break}return n}
+/* il premio cambia: una cosa vera successa in questa camminata */
+function prize(s,list){const c=list.length,i=list.indexOf(s),old=s.demo?[]:log.filter(x=>x!==s&&x.t<s.t),left=WEEK-c,go=left>0?`Te ${left===1?'ne manca 1':'ne mancano '+left}.`:'';
+ if(c===WEEK&&i===WEEK-1){const n=s.demo?1:streak(s.t);return['Brava! Settimana completa!',n>1?`${n} settimane complete di fila.`:'3 camminate su 3. Te la sei guadagnata.']}
+ if(c>WEEK)return['Brava, una in più!',`${c} camminate in una settimana: oltre il traguardo.`];
+ const b=`Brava, ${(ORD[i]||'').toLowerCase()} fatta!`;
+ if(!s.demo&&!old.length)return[b,'È la tua prima camminata qui. '+go];
+ if(old.length>1&&s.min>Math.max(...old.map(x=>x.min)))return[b,'È la più lunga che hai fatto. '+go];
+ const p=old.at(-1);if(p&&score(s)>=score(p)+5)return[b,`${score(s)-score(p)} punti in più dell'ultima volta. `+go];
+ return[b,go]}
+function rings(box,list,now,fresh){const c=list.length,o=H('div','dots'),left=WEEK-c;
+ for(let i=0;i<WEEK;i++){const w=list[i];if(w){const e=H(now||w===now?'i':'button','on'+(w===now&&fresh?' new':''));e.innerHTML=CHECK;e.append(H('em','',w.min+"'"));e.setAttribute('aria-label',`Camminata ${i+1}, fatta: ${w.min} minuti`);if(!now)e.onclick=()=>result(w);o.append(e)}else o.append(H('i',i===c?'next':'',i+1))}
+ const[t,u]=now?prize(now,list):c>=WEEK?['Settimana completa!',streak(Date.now())>1?`${streak(Date.now())} di fila. Lunedì si riparte.`:'Lunedì si riparte da 1.']:c?[`${c} su ${WEEK}`,left===1?'Ne manca una sola.':`Te ne mancano ${left}.`]:['3 camminate da smarcare','Fai la prima e carica la foto.'];
+ box.classList.toggle('go',!!fresh);box.replaceChildren(o,H('b','',t),H('small','',u))}
 const week=()=>rings($('week'),weekOf(Date.now()));
 
+/* EFFICACIA da 0 a 100, regola semplice di Restart: fino a 60 punti il battito medio, fino a 40 i minuti.
+   Battito: 60 punti nella zona giusta, 3 in meno per ogni battito fuori, mai sotto 15. Minuti: pieni a 40.
+   Non è la percentuale di grassi bruciati, né il tempo passato in zona. */
+function score(s){const top=180-s.a,d=s.talk?0:Math.max(top-LOW-s.hr,s.hr-top-UP,0);
+ return Math.round((s.talk&&s.talk!=='ok'?30:Math.max(15,60-3*d))+Math.min(s.min,MINUTES)/MINUTES*40)}
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,ARC=2*Math.PI*70;
+let anim=0;function ring(n,go){cancelAnimationFrame(anim);const put=v=>{$('num').textContent=Math.round(v);$('arc').style.strokeDasharray=`${v/100*ARC} ${ARC}`};
+ $('ringL').setAttribute('aria-label',`Efficacia ${n} su 100`);if(!go||calm())return put(n);
+ const t0=performance.now(),f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/1500)),e=1-(1-k)**3;put(n*e);if(k<1)anim=requestAnimationFrame(f)};put(0);anim=requestAnimationFrame(f)}
+/* coriandoli: pochi per ogni camminata, tanti alla terza */
+let fest=0,later=0;function stopParty(){clearTimeout(later);cancelAnimationFrame(fest);$('party').hidden=true}
+function party(big){if(calm())return;const c=$('party'),g=c.getContext('2d'),r=Math.min(2,devicePixelRatio||1),w=innerWidth,h=innerHeight;c.width=w*r;c.height=h*r;c.hidden=false;try{navigator.vibrate?.(big?[60,60,60,60,160]:60)}catch{}
+ const C=['#A5BFAD','#6E8878','#E8BE68','#A47864','#C0644A','#F2ECE3'],P=Array.from({length:big?170:46},(_,i)=>{const l=i%2,a=(big?.95:.8)+Math.random()*.55,v=(big?.95:.7)*h*(.7+Math.random()*.6);return{x:l?0:w,y:h*.72,vx:Math.cos(a)*v*.55*(l?1:-1),vy:-Math.sin(a)*v,q:6+Math.random()*8,c:C[i%6],s:Math.random()*6,z:Math.random()*8-4,d:big?Math.random()*.7:0}}),t0=performance.now(),T=big?4.2:2.4;
+ const f=now=>{const t=(now-t0)/1000;if(t>T){c.hidden=true;return}g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);g.globalAlpha=Math.min(1,(T-t)*1.6);
+  for(const p of P){const k=t-p.d;if(k<0)continue;const x=p.x+p.vx*k,y=p.y+p.vy*k+h*.62*k*k;g.save();g.translate(x,y);g.rotate(p.s+p.z*k);g.scale(1,Math.cos(p.s+k*7));g.fillStyle=p.c;g.fillRect(-p.q/2,-p.q/3,p.q,p.q*.66);g.restore()}fest=requestAnimationFrame(f)};fest=requestAnimationFrame(f)}
+
 const zoneOf=s=>s.talk||(s.hr-180+s.a<-LOW?'slow':s.hr-180+s.a>UP?'fast':'ok');
-function result(s){if(cur!==s)$('cardBox').hidden=true;cur=s;show('result');msg('saveMsg');
- const v=judgeW(s);$('verdict').className='verdict '+v.c;$('vS').textContent=s.demo?'Esempio: la camminata di una donna di 55 anni':'La tua camminata bruciagrassi';
+function result(s,fresh){if(cur!==s||fresh)$('cardBox').hidden=true;cur=s;stopParty();show('result');msg('saveMsg');
+ const v=judgeW(s),list=s.demo?s.wk.map(min=>({min})).concat(s):weekOf(s.t);$('eff').className='eff '+v.c;$('vS').textContent=s.demo?'Esempio: la camminata di una donna di 55 anni':'La tua camminata bruciagrassi';
  $('vT').textContent=v.t;$('vP').textContent=v.p;$('mark').style.left=v.at+'%';$('beat').style.left=Math.max(8,Math.min(92,v.at))+'%';$('beat').textContent=s.talk?'Tu':s.hr;
  $('seen').textContent=(s.talk?'':`${s.hr} battiti, `)+`${s.min} minuti`+(s.km?`, ${it(s.km,2)} km`:'');
- rings($('rweek'),s.demo?s.wk.map(min=>({min})).concat(s):weekOf(s.t),s);faster(s);
+ ring(score(s),fresh);rings($('rweek'),list,s,fresh);if(fresh&&v.c!=='r'){const big=list.length===WEEK&&list.at(-1)===s;later=setTimeout(()=>party(big),2100)}faster(s);
  $('tips').replaceChildren(...v.tips.map(([b,x])=>{const l=H('li');l.append(H('b','',b),x);return l}));
  $('note').textContent=v.note;$('fix').hidden=$('del').hidden=!!s.demo;$('again').textContent=s.demo?'Torna all\'inizio':'Fatto'}
 
-function judgeW(s){const top=180-s.a,z=zoneOf(s),d=s.talk?null:s.hr-top,far=d!=null&&d>UP+10,mins=`${s.min} ${s.min===1?'minuto':'minuti'}`,rng=`I tuoi battiti giusti vanno da ${top-LOW} a ${top+UP}: `;
+function judgeW(s){const top=180-s.a,z=zoneOf(s),d=s.talk?null:s.hr-top,far=d!=null&&d>UP+10,mins=`${s.min} ${s.min===1?'minuto':'minuti'}`,rng=`I tuoi battiti giusti: da ${top-LOW} a ${top+UP}. Tu eri a ${s.hr}. `;
  const at=s.talk?{slow:18,ok:46.4,fast:78}[z]:Math.max(3,Math.min(97,(d+35)/70*100));
- const o={at,tips:[],note:'È un\'indicazione, non una misura medica: l\'orologio può sbagliare di qualche battito. L\'effetto sul corpo lo vedi nelle settimane, su girovita e massa grassa.'};
- if(z==='ok'){o.c='g';o.t=`${mins} al passo giusto`;o.p=s.talk?'Parlavi a frasi intere, ma cantare no: è il passo che serve per bruciare grassi.':rng+`tu eri a ${s.hr} in media. È il passo che serve per bruciare grassi.`}
- else if(z==='slow'){o.c='y';o.t=`${mins}, ma troppo piano`;o.p=(s.talk?'Se riesci a cantare':rng+`tu eri a ${s.hr} in media. Muoverti ti ha fatto bene, ma`)+(s.talk?', per bruciare grassi serve un passo più svelto.':' per bruciare grassi serve un passo più svelto.')}
- else{o.c=far?'r':'y';o.t=`${mins}, ma troppo forte`;o.p=(s.talk?'Se non finisci la frase, stai spingendo troppo.':rng+`tu eri a ${s.hr} in media.`)+' Più piano, qui, funziona meglio.'}
+ const o={at,tips:[],note:`Come nasce l\'efficacia: fino a 60 punti se il battito medio è quello giusto per te, fino a 40 se arrivi a ${MINUTES} minuti. È un\'indicazione, non una misura medica né la quantità di grassi bruciati: l\'orologio può sbagliare di qualche battito. L\'effetto sul corpo lo vedi nelle settimane, su girovita e massa grassa.`};
+ if(z==='ok'){o.c='g';o.t=`${mins} al passo giusto`;o.p=s.talk?'Parlavi a frasi intere, ma cantare no: è il passo che serve per bruciare grassi.':rng+'È il passo che serve per bruciare grassi.'}
+ else if(z==='slow'){o.c='y';o.t=`${mins}, ma troppo piano`;o.p=(s.talk?'Se riesci a cantare':rng+'Muoverti ti ha fatto bene, ma')+(s.talk?', per bruciare grassi serve un passo più svelto.':' per bruciare grassi serve un passo più svelto.')}
+ else{o.c=far?'r':'y';o.t=`${mins}, ma troppo forte`;o.p=(s.talk?'Se non finisci la frase, stai spingendo troppo.':rng.trim())+' Più piano, qui, funziona meglio.'}
  o.tips.push(['La prossima volta',z==='slow'?(s.talk?'Allunga il passo finché riesci a parlare ma non a cantare.':`Allunga il passo, o cerca una leggera salita, finché il battito supera ${top-LOW}.`):z==='fast'?(s.talk?'Rallenta finché riesci a dire una frase intera senza affanno.':`Rallenta appena il battito supera ${top+UP}. Devi riuscire a dire una frase intera.`):s.min>=MINUTES?`Rifalla con lo stesso passo. Bastano ${MINUTES} minuti.`:`Stesso passo, 5 minuti in più. Ci arrivi per gradi, fino a ${MINUTES}.`]);
- o.tips.push(['Adesso','Bevi mezzo litro d\'acqua e fai 5 minuti di allungamenti.']);
  if(far||z==='fast'&&s.talk)o.tips.push(['Ascoltati','Se camminando hai sentito dolore al petto, capogiri o un affanno che non passa, fermati e senti subito un medico.']);
  return o}
 
@@ -196,7 +236,7 @@ const measured=s=>s.km&&s.hr&&!s.talk&&s.min>=15&&speed(s)>=2&&speed(s)<=9;
 function faster(s){const box=$('faster');box.hidden=!measured(s);if(box.hidden)return;
  const old=(s.demo?s.old||[]:log).filter(x=>x!==s&&x.t<s.t&&measured(x)),
   b=old.find(x=>s.t-x.t>=14*864e5&&Math.abs(x.hr-s.hr)<=3&&(x.up==null||s.up==null||Math.abs(x.up/x.km-s.up/s.km)<=8)),v=speed(s),k=n=>it(n,1)+' km all\'ora';
- if(!b){box.replaceChildren(H('b','',`Vai a ${k(v)}`),H('p','',old.length?'Per vedere se migliori servono almeno due settimane, un percorso simile e un battito simile.':'È il tuo punto di partenza. Tra qualche settimana, sullo stesso percorso, vediamo se a parità di battito vai più veloce: vuol dire che il cuore è più allenato.'));return}
+ if(!b){box.hidden=true;return}
  const u=speed(b),d=v/u-1,bars=[['Prima',u],['Oggi',v]].map(([n,x])=>{const r=H('div'),w=H('span'),i=H('i');i.style.width=x/Math.max(u,v)*100+'%';w.append(i);r.append(H('span','',n),w,H('span','',k(x)));return r});
  box.replaceChildren(H('b','',d>=.08?'Stesso battito, più veloce':d>-.08?'Stesso battito, velocità simile':'Oggi un po\' più lenta'),H('p','',d>=.08?`Il ${day(b.t)} eri a ${b.hr} battiti, oggi a ${s.hr}. Se il percorso è simile, è un buon segno: il cuore si sta allenando.`:d>-.08?'Stai tenendo. Per crescere conta la costanza: 3 camminate a settimana.':'Capita: caldo, vento, salite e soste contano più di quanto sembri.'),...bars)}
 const day=t=>new Date(t).toLocaleDateString('it-IT',{day:'numeric',month:'long'});
@@ -206,13 +246,13 @@ let cardBlob=null;
 async function drawCard(s){const F=['800 300px Outfit','700 60px Outfit','700 40px "DM Sans"'];try{await Promise.race([Promise.all(F.map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,3000))])}catch{}
  const c=document.createElement('canvas');c.width=1080;c.height=1350;const g=c.getContext('2d'),I='#33251D',B='#F2ECE3',f=(p,col)=>{g.fillStyle=col;g.fill(new Path2D(p))},T=(t,x,y,font,col=I,al='left')=>{g.font=font;g.fillStyle=col;g.textAlign=al;g.fillText(t,x,y)};
  g.fillStyle='#A5BFAD';g.fillRect(0,0,1080,1350);
- g.fillStyle='#E8BE68';g.beginPath();g.arc(800,810,170,0,7);g.fill();
+ g.fillStyle='#E8BE68';g.beginPath();g.arc(820,880,165,0,7);g.fill();
  f('M0 890Q260 740 520 870T1080 790V1350H0Z','#8FAE9A');f('M0 990Q300 860 600 980T1080 930V1350H0Z','#6E8878');
  g.lineCap='round';
  g.setTransform(2,0,0,2,72,66);f('M7.5 4a3.5 3.5 0 0 1 3.5 3.5v19a3.5 3.5 0 0 1-7 0v-19A3.5 3.5 0 0 1 7.5 4Z',I);f('M15 6.5L31 17L15 27.5Z','#4E6357');g.setTransform(1,0,0,1,0,0);
  T('Restart Donna Project',156,117,'800 46px Outfit, sans-serif');
  T(s.min,66,490,'800 330px Outfit, sans-serif');T(zoneOf(s)==='ok'?(s.min===1?'minuto al passo giusto':'minuti al passo giusto'):(s.min===1?'minuto di camminata':'minuti di camminata'),76,590,'700 66px Outfit, sans-serif');
- T('La mia camminata bruciagrassi',78,656,'700 40px "DM Sans", sans-serif');
+ T(score(s)>=80?`Camminata bruciagrassi, efficacia ${score(s)} su 100`:'La mia camminata bruciagrassi',78,656,'700 40px "DM Sans", sans-serif');
  const w=s.demo?s.wk.length+1:weekOf(s.t).length;
  for(let i=0;i<WEEK;i++){g.beginPath();g.arc(136+i*140,1130,54,0,7);if(i<w){g.fillStyle=B;g.fill();g.strokeStyle=I;g.lineWidth=11;g.stroke(new Path2D(`M${112+i*140} 1132l17 18l32 -36`))}else{g.strokeStyle=B;g.lineWidth=7;g.stroke()}}
  T(w>=WEEK?'Settimana completa!':`${w} su ${WEEK} questa settimana`,508,1147,'800 42px Outfit, sans-serif',B);
@@ -243,7 +283,7 @@ $('calc').onclick=()=>{const m=Math.round(+$('min').value),h=Math.round(+$('hr')
  doneW({min:m,hr:h>=40&&h<=220?h:null,talk:k,km:q||null,up:q?upm:null})};
 function doneW(x){const t=edit?.t||Date.now(),s={id:edit?.id||'s'+t,k:'w',t,a:edit?.a||age,...x};edit=null;cur=null;keepNew(s)}
 /* la stessa foto caricata due volte aggiorna la camminata, non ne conta un'altra */
-const keepNew=s=>{const w=log.find(x=>x.id!==s.id&&x.hr&&x.hr===s.hr&&x.min===s.min&&monday(x.t)===monday(s.t));if(w){s.id=w.id;s.t=w.t}cur=s;$('cardBox').hidden=true;log=log.filter(x=>x.id!==s.id).concat(s).sort((a,b)=>a.t-b.t);keep(s)};
+const keepNew=s=>{const w=log.find(x=>x.id!==s.id&&x.hr&&x.hr===s.hr&&x.min===s.min&&monday(x.t)===monday(s.t));if(w){s.id=w.id;s.t=w.t}cur=s;$('cardBox').hidden=true;log=log.filter(x=>x.id!==s.id).concat(s).sort((a,b)=>a.t-b.t);result(s,true);keep(s,true)};
 async function go(f){if(!f)return; edit=null;show('wait');const me=ctl=new AbortController();
  try{const x=await Lettore.leggi(f),r={minuti:x.min,battito_medio:x.hr,chilometri:x.km};if(me!==ctl)return;
   const m=Math.round(+r.minuti)||0,h=Math.round(+r.battito_medio)||0,mo=m>=1&&m<=600,ho=h>=40&&h<=220,q=Number(r.chilometri)||0,km=q>0&&q<=60?Math.round(q*100)/100:null,e=r.dislivello_metri,up=km&&e!=null&&+e>=0&&+e<=3000?Math.round(+e):null;
@@ -264,7 +304,7 @@ const watch=(h,m,c)=>`<svg viewBox="0 0 120 120" aria-hidden="true"><rect width=
 const EXA=[['Camminata giusta',watch(121,'42 min','#A5BFAD'),{a:55,hr:121,min:42,km:4,t:Date.now(),wk:[40],old:[{hr:120,min:40,km:3.4,t:Date.now()-35*864e5}]}],
  ['Camminata troppo forte',watch(143,'30 min','#E8BE68'),{a:55,hr:143,min:30,wk:[]}],
  ['Camminata troppo lenta',watch(98,'45 min','#E8BE68'),{a:55,hr:98,min:45,wk:[40,38]}]];
-$('ex').append(...EXA.map(([t,pic,s])=>{const b=H('button');b.innerHTML=pic;b.append(t);b.onclick=()=>{result({...s,demo:true})};return b}));
+$('ex').append(...EXA.map(([t,pic,s])=>{const b=H('button');b.innerHTML=pic;b.append(t);b.onclick=()=>{result({...s,demo:true},true)};return b}));
 
 week();
 try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k.startsWith(KEY))continue;let x;try{x=JSON.parse(localStorage.getItem(k))}catch{continue}
