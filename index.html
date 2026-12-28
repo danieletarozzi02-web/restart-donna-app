@@ -211,9 +211,19 @@ h3.sub{font:800 18px Outfit;margin:22px 0 2px}
 .intro p{margin:6px 0}
 .top{font:700 13px "DM Sans";color:var(--soft);margin:6px 0 0}
 .fsel{width:auto;height:40px;flex:none;font-size:14px;padding:0 6px;max-width:118px}
+
+/* bruciagrassi */
+nav a{flex:1;max-width:150px;min-height:64px;display:grid;place-items:center;text-decoration:none;color:var(--soft);font:700 13px Outfit;border-top:3px solid transparent}
+nav button,nav a{padding:0 1px;letter-spacing:-.01em}
+.camm{background:#A5BFAD;color:#33251D;text-decoration:none;box-sizing:border-box}
+.camm small{line-height:1.35;opacity:1}
+.tre{display:flex;align-items:center;gap:7px;margin-top:10px;font-weight:700;font-size:15px}
+.tre u{width:24px;height:24px;border-radius:50%;border:2px solid #4E6357;display:grid;place-items:center;font:700 13px/1 "DM Sans";text-decoration:none}
+.tre u.on{background:#33251D;border-color:#33251D;color:#F2ECE3}
+.tre em{font-style:normal;margin-left:4px}
 [hidden]{display:none!important}
 .inst{border:2px solid var(--eu)}.inst ol{padding-left:22px;margin:8px 0}.inst li{margin:8px 0}.inst b{white-space:nowrap}
-nav button{font-size:15px;max-width:186px}
+nav button,nav a{font-size:14px;max-width:150px}@media(max-width:350px){nav button,nav a{font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -234,6 +244,7 @@ nav button{font-size:15px;max-width:186px}
 <h1 id="pTitle">Benvenuta in Restart</h1>
 <p class="lead" id="pLead"></p>
 <div id="rotta"></div>
+<a class="pcard camm" id="camm" href="bruciagrassi/"><span><b>Bruciagrassi</b><small>La camminata a passo svelto, ma non troppo. Fotografa il riepilogo dell'orologio e scopri quanto è stata efficace.</small><span class="tre" id="cammTre"></span></span><i>›</i></a>
 <div id="oggiBox"></div>
 <h2>Il tuo percorso</h2>
 <div id="steps"></div>
@@ -295,6 +306,7 @@ nav button{font-size:15px;max-width:186px}
 <nav>
 <button data-s="percorso" class="on">Percorso</button>
 <button data-s="settimana">Settimana</button>
+<a href="bruciagrassi/">Bruciagrassi</a>
 <button data-s="progressi">Progressi</button>
 </nav>
 
@@ -537,13 +549,18 @@ $('steps').addEventListener('click',e=>{
  if(b.dataset.step!=null)openStep(+b.dataset.step);
  else if(b.dataset.wk){wk=b.dataset.wk;show('settimana')}
 });
+/* camminate bruciagrassi di questa settimana: le salva la pagina bruciagrassi/, qui si leggono soltanto */
+function drawCamm(){if($('camm').target)return;let c=0;const a=new Date();a.setHours(0,0,0,0);a.setDate(a.getDate()-(a.getDay()+6)%7);
+ try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k.startsWith('bruciagrassi-restart:'))continue;const x=JSON.parse(localStorage.getItem(k));if(x&&x.k==='w'&&x.t>=+a)c++}}catch(e){}
+ $('cammTre').innerHTML=[1,2,3].map(n=>`<u class="${n<=c?'on':''}">${n<=c?'✓':n}</u>`).join('')+`<em>${c>=3?'Settimana completa!':c+' su 3 questa settimana'}</em>`}
+addEventListener('pageshow',drawCamm);
 function drawHome(){
  const n=curN();
  if(started()&&n<=12){$('pTitle').textContent='Settimana '+n+' di 12';$('pLead').textContent='Rotta: i tuoi numeri e il tuo perché. Sotto, cosa fare oggi.'}
  else if(started()){$('pTitle').textContent='Percorso completato';$('pLead').textContent='12 settimane. Guarda i tuoi progressi e parlane con il coach.'}
  else if(S.start){$('pTitle').textContent='Si parte lunedì '+klabel(S.start);$('pLead').textContent='Intanto prepara la prima settimana: rileggi il tuo perché.'}
  else{$('pTitle').textContent='Benvenuta in Restart';$('pLead').textContent='Tre passi per partire bene, poi 12 settimane, una alla volta.'}
- drawRotta();drawOggi();drawSteps();
+ drawRotta();drawCamm();drawOggi();drawSteps();
 }
 
 /* --- Percorso: i passi --- */
@@ -781,6 +798,8 @@ document.querySelector('nav').addEventListener('click',e=>{const b=e.target.clos
 function all(){drawHome();drawWeek();drawProg()}
 if(S.start&&started())wk=lastWk();
 all();
+/* si torna dalla bruciagrassi direttamente alla parte scelta */
+if(/^#(settimana|progressi)$/.test(location.hash)){show(location.hash.slice(1));try{history.replaceState(null,'',location.pathname)}catch(e){}}
 /* installazione */
 {
  const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -798,6 +817,7 @@ all();
  addEventListener('appinstalled',()=>{$('inst').hidden=true});
  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
+
 
 
 
