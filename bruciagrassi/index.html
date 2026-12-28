@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bruciagrassi Restart</title>
+<meta name="description" content="Fotografa il riepilogo dell'orologio e scopri se la tua camminata ha funzionato.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Bruciagrassi Restart">
+<meta property="og:description" content="Scopri se la tua camminata ha funzionato. Restart Donna Project">
+<meta property="og:image" content="https://danieletarozzi02-web.github.io/restart-donna-app/icon-512.png">
+<link rel="apple-touch-icon" href="../icon-180.png"><link rel="icon" href="../icon-192.png">
+<style>
+@font-face{font-family:"Outfit";font-weight:700;font-display:swap;src:url(font/Outfit-Bold.woff2) format("woff2")}
+@font-face{font-family:"Outfit";font-weight:800;font-display:swap;src:url(font/Outfit-ExtraBold.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:400;font-display:swap;src:url(font/DMSans-Regular.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:700;font-display:swap;src:url(font/DMSans-Bold.woff2) format("woff2")}
+:root{color-scheme:light dark;
+--bg:light-dark(#F2ECE3,#2A1F18);--card:light-dark(#FBF8F3,#33251D);--line:light-dark(#E6DBCD,#4A3A2F);
+--ink:light-dark(#33251D,#F2ECE3);--soft:light-dark(#7A5C49,#CDB9A8);--eu:light-dark(#6E8878,#A5BFAD);--mo:#A47864;
+--rt:light-dark(#9A412A,#F0A58F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:48px}
+h1,h2{font-family:Outfit,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:34px}h2{font-size:23px;margin:28px 0 10px}
+header,main{max-width:560px;margin:0 auto;padding:0 18px}
+header{padding-top:20px;padding-bottom:14px;display:flex;align-items:center;gap:10px}
+header b{font:800 18px Outfit,sans-serif;letter-spacing:-.01em}
+p{margin:10px 0}.soft{color:var(--soft)}.small{font-size:15px}.err{color:var(--rt);font-weight:700}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+.sub{font:700 20px/1.25 Outfit,sans-serif;margin:6px 0 12px;color:var(--soft)}
+.btn{display:block;width:100%;min-height:56px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);font:700 19px Outfit,sans-serif;margin:12px 0}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.back,.link{border:0;background:none;color:var(--soft);font-weight:700;min-height:44px;padding:0}
+.link{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--mo);outline-offset:2px}
+.week{display:flex;align-items:center;gap:16px;background:var(--card);border-radius:18px;padding:16px;margin:12px 0}
+.week>div:last-child{flex:1}.week b{display:block;font:800 21px/1.15 Outfit,sans-serif;letter-spacing:-.01em}.week small{display:block;font-size:16px;line-height:1.3;color:var(--soft);margin-top:3px}
+.dots{display:flex;gap:6px;flex:none}.dots i{width:46px;height:46px;border-radius:50%;border:3px solid var(--eu);display:grid;place-items:center;font:800 18px/1 Outfit,sans-serif}
+.dots .on{background:#A5BFAD;border-color:#A5BFAD;color:#33251D}
+@media(max-width:350px){.week{gap:12px;padding:14px}.dots{gap:4px}.dots i{width:38px;height:38px;font-size:15px}}
+@media(prefers-reduced-motion:no-preference){.dots .new{animation:pop .7s .25s cubic-bezier(.3,1.7,.5,1) backwards}@keyframes pop{from{transform:scale(.2);opacity:0}}}
+.ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ex button{border:0;background:none;padding:0;font-size:15px;line-height:1.25;font-weight:500}
+.ex svg{display:block;width:100%;height:auto;border-radius:14px;margin-bottom:6px}
+.field{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:14px;padding:8px 8px 8px 16px;margin:10px 0;font-weight:700}
+.field span{flex:1;line-height:1.25}
+.field input{width:96px;height:52px;border-radius:11px;border:1.5px solid var(--soft);background:var(--bg);text-align:center;font:700 22px Outfit,sans-serif}
+.zone{background:#A5BFAD;color:#33251D;border-radius:18px;padding:14px 20px;margin:12px 0}
+.zone small{display:block;font-size:16px;font-weight:700}.zone strong{font:800 38px/1.1 Outfit,sans-serif;letter-spacing:-.03em}
+.opts{display:grid;gap:8px;margin:10px 0}
+.opts label{display:flex;align-items:center;gap:12px;min-height:52px;background:var(--card);border-radius:14px;padding:8px 16px;font-weight:500;line-height:1.3;cursor:pointer}
+.opts input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--eu)}.opts label:has(:checked){outline:2.5px solid var(--eu)}
+.wait{text-align:center;padding:18px 0}.wait svg{width:64px;height:64px}
+@media(prefers-reduced-motion:no-preference){.wait svg{animation:s 2.4s linear infinite}@keyframes s{to{transform:rotate(1turn)}}}
+.verdict{border-radius:18px;padding:18px 20px;color:#33251D}
+.verdict.g{background:#A5BFAD}.verdict.y{background:#E8BE68}.verdict.r{background:#9A412A;color:#FBF8F3}
+.verdict small{display:block;font-size:16px;font-weight:700;line-height:1.3}
+.verdict strong{display:block;font:800 40px/1.05 Outfit,sans-serif;letter-spacing:-.03em;margin:4px 0 8px}
+.verdict p{margin:0;font-size:18px;line-height:1.35}
+.gauge{margin:58px 0 8px}
+.bar{position:relative;display:grid;grid-template-columns:25fr 15fr 30fr;gap:3px}
+.bar i{height:18px}.bar i:nth-child(1){background:#E0AE4A;border-radius:9px 0 0 9px}.bar i:nth-child(2){background:var(--eu)}.bar i:nth-child(3){background:#C0644A;border-radius:0 9px 9px 0}
+.bar u{position:absolute;top:-5px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--card);border:6px solid var(--ink)}
+.bar b{position:absolute;bottom:32px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:10px;padding:5px 11px;font:800 20px/1 Outfit,sans-serif}
+.lab{display:grid;grid-template-columns:1fr auto 1fr;font-size:15px;font-weight:700;margin-top:9px;gap:8px}.lab span:last-child{text-align:right}
+.read{display:flex;align-items:center;gap:12px;justify-content:space-between;color:var(--soft);font-size:15px;line-height:1.3;margin-bottom:6px}
+.faster{background:var(--card);border-radius:18px;padding:16px;margin:12px 0}.faster b{display:block;font:800 21px/1.15 Outfit,sans-serif;letter-spacing:-.01em}.faster p{margin:6px 0 0;line-height:1.4}
+.faster div{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin-top:10px;font-size:16px;font-weight:700}.faster div span:first-child{width:92px}.faster div i{display:block;height:20px;border-radius:6px;background:var(--mo)}.faster div:last-of-type i{background:var(--eu)}
+.card{display:block;width:100%;height:auto;border-radius:18px;margin:14px 0}
+.tips{list-style:none;margin:0;padding:0}
+.tips li{background:var(--card);border-radius:16px;padding:16px;margin:10px 0;font-size:18px;line-height:1.4}.tips b{display:block;font:700 18px/1.2 Outfit,sans-serif;margin-bottom:4px}
+</style>
+</head>
+<body>
+<header>
+<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x="4" y="4" width="7" height="26" rx="3.5" fill="var(--ink)"/><path d="M15 6.5 L31 17 L15 27.5 Z" fill="var(--eu)"/></svg>
+<b>Restart Donna Project</b>
+</header>
+<main>
+<section id="start">
+<h1>Bruciagrassi Restart</h1>
+<p class="sub">Scopri se la tua camminata ha funzionato</p>
+<p>La bruciagrassi è una camminata a passo svelto, ma non troppo: il cuore lavora e il corpo usa molti grassi come energia. Il passo giusto te lo dice il battito.</p>
+<label class="field"><span>Quanti anni hai?</span><input id="age" type="number" inputmode="numeric" min="30" max="90"></label>
+<div class="zone" id="zone" hidden><small>Il tuo battito giusto, in media</small><strong id="zoneT"></strong></div>
+<p>Appena finisci, apri il riepilogo della camminata sull'orologio o sul telefono e fotografalo. Devono vedersi i minuti e il battito medio. Se ci sono anche i chilometri, vedrai se con le settimane vai più veloce.</p>
+<input type="file" id="cam" accept="image/*" capture="environment" hidden>
+<input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+<p id="msg" class="err" role="alert" hidden></p>
+<button class="btn" id="shoot">Fotografa il riepilogo</button>
+<button class="btn alt" id="pick">Scegli una foto o una schermata</button>
+<button class="link" id="hand">Non ho l'orologio, o scrivo io i numeri</button>
+<p class="small soft">La foto e i numeri restano solo su questo telefono.</p>
+<h2>La tua settimana</h2>
+<div class="week" id="week"></div>
+<h2>Prova con un esempio</h2>
+<div class="ex" id="ex"></div>
+</section>
+
+<section id="wait" class="wait" role="status" hidden>
+<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="var(--line)" stroke-width="8"/><path d="M32 6a26 26 0 0 1 26 26" fill="none" stroke="var(--eu)" stroke-width="8" stroke-linecap="round"/></svg>
+<p><b>Sto leggendo la tua camminata</b></p><p class="soft small">Ancora qualche secondo.</p>
+<button class="btn alt" id="stop">Annulla</button>
+</section>
+
+<section id="form" hidden>
+<button class="back" id="formBack">‹ Indietro</button>
+<h1>Com'è andata?</h1>
+<p>Trovi i numeri nel riepilogo della camminata, sull'orologio o nell'app del telefono. Il battito medio può chiamarsi "FC media".</p>
+<p id="fmsg" class="err" role="alert" hidden></p>
+<label class="field"><span>Minuti di camminata</span><input id="min" type="number" inputmode="numeric" min="1" max="600"></label>
+<label class="field"><span>Chilometri, se li sai</span><input id="km" type="text" inputmode="decimal" autocomplete="off"></label>
+<label class="field"><span>Battito medio</span><input id="hr" type="number" inputmode="numeric" min="40" max="220"></label>
+<h2>Non hai il battito?</h2>
+<p>Basta la voce. Rispondi qui anche se prendi farmaci che abbassano il battito, come i beta-bloccanti: in quel caso il numero non è affidabile.</p>
+<div class="opts" id="talk">
+<label><input type="radio" name="talk" value="slow">Riuscivo anche a cantare</label>
+<label><input type="radio" name="talk" value="ok">Parlavo a frasi intere, ma cantare no</label>
+<label><input type="radio" name="talk" value="fast">Non riuscivo a finire una frase</label>
+</div>
+<button class="link" id="clear" hidden>Togli la risposta e usa il battito</button>
+<button class="btn" id="calc">Vedi com'è andata</button>
+</section>
+
+<section id="result" hidden>
+<div class="verdict" id="verdict"><small id="vS"></small><strong id="vT"></strong><p id="vP"></p></div>
+<div class="gauge"><div class="bar"><i></i><i></i><i></i><u id="mark"></u><b id="beat"></b></div><div class="lab"><span>Troppo piano</span><span>Giusto</span><span>Troppo forte</span></div></div>
+<div class="read"><span id="seen"></span><button class="link" id="fix">Correggi</button></div>
+<div class="week" id="rweek"></div>
+<div class="faster" id="faster" hidden></div>
+<ul class="tips" id="tips"></ul>
+<button class="btn" id="share">Crea l'immagine per il gruppo</button>
+<div id="cardBox" hidden>
+<img class="card" id="card" alt="">
+<button class="btn" id="saveCard">Manda su WhatsApp</button>
+<p id="cardMsg" role="status">Salvala sul telefono, poi mandala nel gruppo WhatsApp. Il battito e l'età non ci sono.</p>
+</div>
+<p class="err" id="saveMsg" role="status" hidden></p>
+<button class="btn alt" id="again">Fatto</button>
+<button class="link" id="del">Cancella questa camminata</button>
+<p class="small soft" id="note"></p>
+</section>
+</main>
+<script src="lettore/leggi.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),VIEWS=['start','wait','form','result'];
+const H=(n,c,x)=>{const e=document.createElement(n);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let view='start',age=null,log=[],ctl=null,cur=null,edit=null,loaded=false;
+const show=v=>{view=v;for(const x of VIEWS)$(x).hidden=x!==v;scrollTo(0,0)};
+const msg=(id,t)=>{delete $(id).dataset.age;$(id).textContent=t||'';$(id).hidden=!t};
+
+/* REGOLE DEL METODO, dalla guida "La giornata ideale Restart".
+   Battito: 180 meno l'età. Zona larga: da 10 sotto a 5 sopra. */
+const LOW=10,UP=5,MINUTES=40,WEEK=3;
+/* salvataggio solo nel telefono: ogni camminata è una scheda a sé */
+const KEY='bruciagrassi-restart:',store={doc:i=>({set:async d=>localStorage.setItem(KEY+i,JSON.stringify(d)),delete:async()=>localStorage.removeItem(KEY+i)})};
+const save=async(id,d)=>{try{await store.doc(id).set(d);return true}catch{return false}};
+async function keep(s){if(s.demo)return;log=log.filter(x=>x.id!==s.id).concat(s).sort((a,b)=>a.t-b.t);week();if(cur===s)result(s);const{id,...d}=s,ok=await save(id,d);if(cur===s)msg('saveMsg',ok||!loaded?'':'Questa camminata non è stata salvata: chiudendo la pagina si perde.')}
+
+const monday=t=>{const d=new Date(t);d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return+d};
+/* le camminate della stessa settimana di t; contano tutte, anche quelle col passo da aggiustare */
+const weekOf=t=>{const a=monday(t),e=new Date(a);e.setDate(e.getDate()+7);return log.filter(s=>s.t>=a&&s.t<+e)};
+function rings(box,list,now){const c=list.length,o=H('div','dots'),x=H('div'),left=WEEK-c;
+ for(let i=0;i<WEEK;i++){const w=list[i];o.append(H('i',w?'on'+(w===now?' new':''):'',w?w.min+"'":''))}
+ x.append(H('b','',c>=WEEK?'Settimana completa!':`${c} su ${WEEK}`),H('small','',c>WEEK?`${c} camminate: hai fatto più del traguardo.`:c===WEEK?'3 camminate su 3. Brava.':c?`Questa settimana te ne ${left===1?'manca 1':'mancano '+left}.`:'Le camminate di questa settimana.'));
+ box.replaceChildren(o,x)}
+const week=()=>rings($('week'),weekOf(Date.now()));
+
+const zoneOf=s=>s.talk||(s.hr-180+s.a<-LOW?'slow':s.hr-180+s.a>UP?'fast':'ok');
+function result(s){if(cur!==s)$('cardBox').hidden=true;cur=s;show('result');msg('saveMsg');
+ const v=judgeW(s);$('verdict').className='verdict '+v.c;$('vS').textContent=s.demo?'Esempio: la camminata di una donna di 55 anni':'La tua camminata bruciagrassi';
+ $('vT').textContent=v.t;$('vP').textContent=v.p;$('mark').style.left=v.at+'%';$('beat').style.left=Math.max(8,Math.min(92,v.at))+'%';$('beat').textContent=s.talk?'Tu':s.hr;
+ $('seen').textContent=(s.talk?'':`${s.hr} battiti, `)+`${s.min} minuti`+(s.km?`, ${it(s.km,2)} km`:'');
+ rings($('rweek'),s.demo?s.wk.map(min=>({min})).concat(s):weekOf(s.t),s);faster(s);
+ $('tips').replaceChildren(...v.tips.map(([b,x])=>{const l=H('li');l.append(H('b','',b),x);return l}));
+ $('note').textContent=v.note;$('fix').hidden=$('del').hidden=!!s.demo;$('again').textContent=s.demo?'Torna all\'inizio':'Fatto'}
+
+function judgeW(s){const top=180-s.a,z=zoneOf(s),d=s.talk?null:s.hr-top,far=d!=null&&d>UP+10,mins=`${s.min} ${s.min===1?'minuto':'minuti'}`,rng=`I tuoi battiti giusti vanno da ${top-LOW} a ${top+UP}: `;
+ const at=s.talk?{slow:18,ok:46.4,fast:78}[z]:Math.max(3,Math.min(97,(d+35)/70*100));
+ const o={at,tips:[],note:'È un\'indicazione, non una misura medica: l\'orologio può sbagliare di qualche battito. L\'effetto sul corpo lo vedi nelle settimane, su girovita e massa grassa.'};
+ if(z==='ok'){o.c='g';o.t=`${mins} al passo giusto`;o.p=s.talk?'Parlavi a frasi intere, ma cantare no: è il passo che serve per bruciare grassi.':rng+`tu eri a ${s.hr} in media. È il passo che serve per bruciare grassi.`}
+ else if(z==='slow'){o.c='y';o.t=`${mins}, ma troppo piano`;o.p=(s.talk?'Se riesci a cantare':rng+`tu eri a ${s.hr} in media. Muoverti ti ha fatto bene, ma`)+(s.talk?', per bruciare grassi serve un passo più svelto.':' per bruciare grassi serve un passo più svelto.')}
+ else{o.c=far?'r':'y';o.t=`${mins}, ma troppo forte`;o.p=(s.talk?'Se non finisci la frase, stai spingendo troppo.':rng+`tu eri a ${s.hr} in media.`)+' Più piano, qui, funziona meglio.'}
+ o.tips.push(['La prossima volta',z==='slow'?(s.talk?'Allunga il passo finché riesci a parlare ma non a cantare.':`Allunga il passo, o cerca una leggera salita, finché il battito supera ${top-LOW}.`):z==='fast'?(s.talk?'Rallenta finché riesci a dire una frase intera senza affanno.':`Rallenta appena il battito supera ${top+UP}. Devi riuscire a dire una frase intera.`):s.min>=MINUTES?`Rifalla con lo stesso passo. Bastano ${MINUTES} minuti.`:`Stesso passo, 5 minuti in più. Ci arrivi per gradi, fino a ${MINUTES}.`]);
+ o.tips.push(['Adesso','Bevi mezzo litro d\'acqua e fai 5 minuti di allungamenti.']);
+ if(far||z==='fast'&&s.talk)o.tips.push(['Ascoltati','Se camminando hai sentito dolore al petto, capogiri o un affanno che non passa, fermati e senti subito un medico.']);
+ return o}
+
+/* PIÙ VELOCE A PARITÀ DI BATTITO. Si confronta con la prima camminata simile: almeno due settimane prima,
+   battito entro 3, salita simile quando l'orologio la segna. Sotto l'8% di differenza può essere un caso. */
+const it=(n,d)=>n.toLocaleString('it-IT',{minimumFractionDigits:0,maximumFractionDigits:d}),speed=s=>s.km/s.min*60;
+const measured=s=>s.km&&s.hr&&!s.talk&&s.min>=15&&speed(s)>=2&&speed(s)<=9;
+function faster(s){const box=$('faster');box.hidden=!measured(s);if(box.hidden)return;
+ const old=(s.demo?s.old||[]:log).filter(x=>x!==s&&x.t<s.t&&measured(x)),
+  b=old.find(x=>s.t-x.t>=14*864e5&&Math.abs(x.hr-s.hr)<=3&&(x.up==null||s.up==null||Math.abs(x.up/x.km-s.up/s.km)<=8)),v=speed(s),k=n=>it(n,1)+' km all\'ora';
+ if(!b){box.replaceChildren(H('b','',`Vai a ${k(v)}`),H('p','',old.length?'Per vedere se migliori servono almeno due settimane, un percorso simile e un battito simile.':'È il tuo punto di partenza. Tra qualche settimana, sullo stesso percorso, vediamo se a parità di battito vai più veloce: vuol dire che il cuore è più allenato.'));return}
+ const u=speed(b),d=v/u-1,bars=[['Prima',u],['Oggi',v]].map(([n,x])=>{const r=H('div'),w=H('span'),i=H('i');i.style.width=x/Math.max(u,v)*100+'%';w.append(i);r.append(H('span','',n),w,H('span','',k(x)));return r});
+ box.replaceChildren(H('b','',d>=.08?'Stesso battito, più veloce':d>-.08?'Stesso battito, velocità simile':'Oggi un po\' più lenta'),H('p','',d>=.08?`Il ${day(b.t)} eri a ${b.hr} battiti, oggi a ${s.hr}. Se il percorso è simile, è un buon segno: il cuore si sta allenando.`:d>-.08?'Stai tenendo. Per crescere conta la costanza: 3 camminate a settimana.':'Capita: caldo, vento, salite e soste contano più di quanto sembri.'),...bars)}
+const day=t=>new Date(t).toLocaleDateString('it-IT',{day:'numeric',month:'long'});
+
+/* immagine per il gruppo: solo minuti e settimana, niente battito né età */
+let cardBlob=null;
+async function drawCard(s){const F=['800 300px Outfit','700 60px Outfit','700 40px "DM Sans"'];try{await Promise.race([Promise.all(F.map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,3000))])}catch{}
+ const c=document.createElement('canvas');c.width=1080;c.height=1350;const g=c.getContext('2d'),I='#33251D',B='#F2ECE3',f=(p,col)=>{g.fillStyle=col;g.fill(new Path2D(p))},T=(t,x,y,font,col=I,al='left')=>{g.font=font;g.fillStyle=col;g.textAlign=al;g.fillText(t,x,y)};
+ g.fillStyle='#A5BFAD';g.fillRect(0,0,1080,1350);
+ g.fillStyle='#E8BE68';g.beginPath();g.arc(800,810,170,0,7);g.fill();
+ f('M0 890Q260 740 520 870T1080 790V1350H0Z','#8FAE9A');f('M0 990Q300 860 600 980T1080 930V1350H0Z','#6E8878');
+ g.lineCap='round';
+ g.setTransform(2,0,0,2,72,66);f('M7.5 4a3.5 3.5 0 0 1 3.5 3.5v19a3.5 3.5 0 0 1-7 0v-19A3.5 3.5 0 0 1 7.5 4Z',I);f('M15 6.5L31 17L15 27.5Z','#4E6357');g.setTransform(1,0,0,1,0,0);
+ T('Restart Donna Project',156,117,'800 46px Outfit, sans-serif');
+ T(s.min,66,490,'800 330px Outfit, sans-serif');T(zoneOf(s)==='ok'?(s.min===1?'minuto al passo giusto':'minuti al passo giusto'):(s.min===1?'minuto di camminata':'minuti di camminata'),76,590,'700 66px Outfit, sans-serif');
+ T('La mia camminata bruciagrassi',78,656,'700 40px "DM Sans", sans-serif');
+ const w=s.demo?s.wk.length+1:weekOf(s.t).length;
+ for(let i=0;i<WEEK;i++){g.beginPath();g.arc(136+i*140,1130,54,0,7);if(i<w){g.fillStyle=B;g.fill();g.strokeStyle=I;g.lineWidth=11;g.stroke(new Path2D(`M${112+i*140} 1132l17 18l32 -36`))}else{g.strokeStyle=B;g.lineWidth=7;g.stroke()}}
+ T(w>=WEEK?'Settimana completa!':`${w} su ${WEEK} questa settimana`,508,1147,'800 42px Outfit, sans-serif',B);
+ T('E tu, oggi hai camminato?',78,1272,'800 58px Outfit, sans-serif',B);
+ return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error()),'image/png'))}
+$('share').onclick=async()=>{const s=cur;$('share').disabled=true;try{const b=await drawCard(s);if(cur!==s)return;cardBlob=b;const old=$('card').src;$('card').src=URL.createObjectURL(b);if(old)URL.revokeObjectURL(old);$('card').alt=`${s.min} minuti di camminata, con le camminate della settimana`;$('cardMsg').textContent=CARD;$('cardBox').hidden=false;$('cardBox').scrollIntoView({block:'start',behavior:'smooth'})}catch{msg('saveMsg','Non sono riuscita a creare l\'immagine. Riprova.')}finally{$('share').disabled=false}};
+const CARD='Tocca il tasto, scegli WhatsApp e poi il gruppo. Il battito e l\'età non ci sono.';
+$('saveCard').onclick=async()=>{const n='camminata-bruciagrassi-restart.png',f=new File([cardBlob],n,{type:'image/png'});
+ if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e?.name==='AbortError')return}}
+ const a=H('a');a.href=$('card').src;a.download=n;a.click();$('cardMsg').textContent='Immagine salvata. Se non la trovi, tienila premuta qui sopra. Poi mandala nel gruppo WhatsApp.'};
+
+/* numeri */
+const okAge=()=>{const a=Math.round(+$('age').value);return a>=30&&a<=90?a:null};
+function zone(){const a=okAge();$('zone').hidden=!a;if(a){Lettore.carica().catch(()=>{});if($('msg').dataset.age)msg('msg');$('zoneT').textContent=`da ${180-a-LOW} a ${180-a+UP}`}}
+$('age').oninput=zone;$('age').onchange=()=>{const a=okAge();if(a&&a!==age){age=a;save('profilo',{a})}};
+const needAge=()=>{if(okAge()){age=okAge();msg('msg');return true}msg('msg','Scrivi prima quanti anni hai: serve per trovare il tuo battito giusto.');$('msg').dataset.age=1;$('age').focus();return false};
+const radio=v=>{for(const r of $('talk').querySelectorAll('input'))r.checked=r.value===v;$('clear').hidden=!v};
+const talk=()=>$('talk').querySelector(':checked')?.value||null;
+$('talk').onchange=()=>{$('clear').hidden=!talk()};$('clear').onclick=()=>radio(null);
+let upm=null;
+function form(s,t){$('min').value=s?.min||'';$('hr').value=s?.hr||'';$('km').value=s?.km?it(s.km,2):'';upm=s?.up??null;radio(s?.talk||null);msg('fmsg',t);show('form')}
+$('hand').onclick=()=>{if(needAge()){edit=null;form()}};
+$('formBack').onclick=()=>edit?result(edit):show('start');
+$('calc').onclick=()=>{const m=Math.round(+$('min').value),h=Math.round(+$('hr').value),k=talk(),x=$('km').value.trim(),q=+x.replace(',','.');
+ if(x&&!(q>0&&q<=60))return msg('fmsg','Controlla i chilometri, per esempio 4,5. Se non li sai, lascia vuoto.'),scrollTo(0,0);
+ if(!(m>=1&&m<=600))return msg('fmsg','Scrivi quanti minuti hai camminato.'),scrollTo(0,0);
+ if(!k&&!(h>=40&&h<=220))return msg('fmsg','Scrivi il battito medio, oppure dimmi come parlavi.'),scrollTo(0,0);
+ doneW({min:m,hr:h>=40&&h<=220?h:null,talk:k,km:q||null,up:q?upm:null})};
+function doneW(x){const t=edit?.t||Date.now(),s={id:edit?.id||'s'+t,k:'w',t,a:edit?.a||age,...x};edit=null;cur=null;keepNew(s)}
+/* la stessa foto caricata due volte aggiorna la camminata, non ne conta un'altra */
+const keepNew=s=>{const w=log.find(x=>x.id!==s.id&&x.hr&&x.hr===s.hr&&x.min===s.min&&monday(x.t)===monday(s.t));if(w){s.id=w.id;s.t=w.t}cur=s;$('cardBox').hidden=true;log=log.filter(x=>x.id!==s.id).concat(s).sort((a,b)=>a.t-b.t);keep(s)};
+async function go(f){if(!f)return; edit=null;show('wait');const me=ctl=new AbortController();
+ try{const x=await Lettore.leggi(f),r={minuti:x.min,battito_medio:x.hr,chilometri:x.km};if(me!==ctl)return;
+  const m=Math.round(+r.minuti)||0,h=Math.round(+r.battito_medio)||0,mo=m>=1&&m<=600,ho=h>=40&&h<=220,q=Number(r.chilometri)||0,km=q>0&&q<=60?Math.round(q*100)/100:null,e=r.dislivello_metri,up=km&&e!=null&&+e>=0&&+e<=3000?Math.round(+e):null;
+  if(mo&&ho)return doneW({min:m,hr:h,talk:null,km,up});
+  form({min:mo?m:'',hr:ho?h:'',km,up},mo?'Nella foto non leggo il battito medio. Scrivilo tu, o dimmi come parlavi.':ho?'Nella foto non leggo i minuti. Scrivili tu.':'Nella foto non leggo i numeri. Scrivili tu.')}
+ catch(e){if(me!==ctl)return;form(null,'Non sono riuscita a leggere la foto. Scrivi tu i numeri.')}}
+const open=id=>{if(!needAge())return;$(id).value='';$(id).click()};
+$('shoot').onclick=()=>open('cam');$('pick').onclick=()=>open('file');$('cam').onchange=$('file').onchange=e=>go(e.target.files[0]);
+$('stop').onclick=()=>{ctl?.abort();ctl=null;show('start')};
+$('fix').onclick=()=>{edit=cur;form(cur)};
+$('again').onclick=()=>{show('start')};
+$('del').onclick=async()=>{const s=cur;if($('del').dataset.sure!=='1'){$('del').dataset.sure='1';$('del').textContent='Tocca ancora per cancellarla';return}
+ try{await store.doc(s.id).delete();log=log.filter(x=>x.id!==s.id);week();show('start')}catch{msg('saveMsg','Non sono riuscita a cancellarla. Riprova.')}};
+new MutationObserver(()=>{if($('result').hidden){$('del').dataset.sure='';$('del').textContent='Cancella questa camminata'}}).observe($('result'),{attributes:true,attributeFilter:['hidden']});
+
+/* esempi */
+const watch=(h,m,c)=>`<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="#E6DBCD"/><path d="M42 0h36v120H42z" fill="#A47864"/><rect x="26" y="24" width="68" height="72" rx="18" fill="#33251D"/><text x="60" y="58" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="27" fill="${c}">${h}</text><text x="60" y="80" text-anchor="middle" font-family="DM Sans,sans-serif" font-weight="700" font-size="14" fill="#F2ECE3">${m}</text></svg>`;
+const EXA=[['Camminata giusta',watch(121,'42 min','#A5BFAD'),{a:55,hr:121,min:42,km:4,t:Date.now(),wk:[40],old:[{hr:120,min:40,km:3.4,t:Date.now()-35*864e5}]}],
+ ['Camminata troppo forte',watch(143,'30 min','#E8BE68'),{a:55,hr:143,min:30,wk:[]}],
+ ['Camminata troppo lenta',watch(98,'45 min','#E8BE68'),{a:55,hr:98,min:45,wk:[40,38]}]];
+$('ex').append(...EXA.map(([t,pic,s])=>{const b=H('button');b.innerHTML=pic;b.append(t);b.onclick=()=>{result({...s,demo:true})};return b}));
+
+week();
+try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k.startsWith(KEY))continue;let x;try{x=JSON.parse(localStorage.getItem(k))}catch{continue}
+ const id=k.slice(KEY.length);if(id==='profilo')age=x?.a||null;else if(x?.k==='w')log.push({...x,id})}}catch{}
+log.sort((a,b)=>a.t-b.t);if(age){$('age').value=age;zone()}loaded=true;week();
+}
+</script>
+</body>
+</html>
