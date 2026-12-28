@@ -789,7 +789,7 @@ $('demo').addEventListener('click',()=>{
   if(j<6)D.deb[k]={premio:'Un massaggio',ok:'La colazione con le proteine: niente fame a metà mattina.',cambio:'Preparo la merenda la sera prima.',vitt:'Girovita giù di un altro centimetro!'}}
  S=D;wk=thisWk;save();all();show('percorso');
 });
-$('reset').addEventListener('click',()=>{if(!confirmTwice('reset'))return;S=fresh();wk=thisWk;save();all();show('percorso')});
+$('reset').addEventListener('click',()=>{if(!confirmTwice('reset'))return;try{Object.keys(localStorage).filter(k=>k.startsWith('bruciagrassi-restart:')).forEach(k=>localStorage.removeItem(k))}catch(e){}S=fresh();wk=thisWk;save();all();show('percorso')});
 
 /* nav */
 function show(s){document.querySelectorAll('section').forEach(x=>x.classList.toggle('on',x.id===s));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));
@@ -817,6 +817,7 @@ if(/^#(settimana|progressi)$/.test(location.hash)){show(location.hash.slice(1));
  addEventListener('appinstalled',()=>{$('inst').hidden=true});
  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
+
 
 
 
