@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Restart, prova</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F2ECE3;color:#33251D;font:20px/1.5 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}</style></head><body><p id="m">Un momento, si apre...</p><script>
+addEventListener('hashchange',()=>{if(document.getElementById('m'))location.reload()});const M=x=>{const m=document.getElementById('m');if(m)m.textContent=x};(async()=>{let D='';
+/* la pagina è solo una porta: l'app si scarica ogni volta fresca, mai dalla copia del telefono */
+for(let i=0;i<3&&!D;i++)try{const r=await fetch('c.txt?'+Date.now(),{cache:'no-store'});if(r.ok)D=(await r.text()).trim()}catch(e){await new Promise(z=>setTimeout(z,1200))}
+if(!D){M('Non c’è connessione. Tocca qui per riprovare.');document.body.onclick=()=>location.reload();return}try{const N='prova-chiave';let k=location.hash.slice(1);if(k.length<20){try{k=localStorage.getItem(N)||''}catch(e){}}
+const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),q=b(k.replace(/-/g,'+').replace(/_/g,'/')),d=b(D);
+const K=await crypto.subtle.importKey('raw',q,'AES-GCM',false,['decrypt']),t=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},K,d.slice(12)));
+try{localStorage.setItem(N,k)}catch(e){}if(document.readyState!=='complete')await new Promise(r=>addEventListener('load',r));document.open();document.write(t);document.close()}catch(e){document.getElementById('m').textContent='Questa pagina si apre solo dal link completo, quello ricevuto su WhatsApp.'}})();
+</script></body></html>
